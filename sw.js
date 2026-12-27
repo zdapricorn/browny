@@ -6,7 +6,7 @@
  * - Font Google được lưu lại khi tải lần đầu. Clip YouTube không lưu được nên phần Luyện nghe vẫn cần mạng.
  * Đổi VERSION mỗi khi đổi danh sách file để xoá bộ đệm cũ.
  */
-const VERSION = 'browny-v4';
+const VERSION = 'browny-v5';
 const CORE = [
   './', 'index.html', 'questions.js', 'rewards.js', 'sound.js',
   'listening.html', 'reading.html', 'reading-data.js', 'vocab.html', 'vocab-data.js', 'mock.html', 'exam-import.js', 'combo_6_de.xlsx', 'browny-nghe.json',
@@ -15,7 +15,7 @@ const CORE = [
 const FONT_HOSTS = ['fonts.googleapis.com', 'fonts.gstatic.com'];
 
 self.addEventListener('install', event => {
-  event.waitUntil(caches.open(VERSION).then(c => c.addAll(CORE)).then(() => self.skipWaiting()));
+  event.waitUntil(caches.open(VERSION).then(c => c.addAll(CORE.map(u => new Request(u, { cache: 'reload' })))).then(() => self.skipWaiting()));
 });
 
 self.addEventListener('activate', event => {

@@ -229,7 +229,17 @@
 
   // Offline support: only on the real site (GitHub Pages) or a local test server, never inside the Claude preview frame.
   if ('serviceWorker' in navigator && /(^|\.)github\.io$|^localhost$/.test(location.hostname)) {
-    addEventListener('load', () => navigator.serviceWorker.register('sw.js').catch(() => {}));
+    addEventListener('load', async () => {
+      try {
+        const reg = await navigator.serviceWorker.register('sw.js');
+        reg.update().catch(() => {});
+        setInterval(() => reg.update().catch(() => {}), 10 * 60 * 1000);
+        let refreshed = false;
+        navigator.serviceWorker.addEventListener('controllerchange', () => {
+          if (refreshed) return; refreshed = true; location.reload();
+        });
+      } catch (e) {}
+    });
   }
 
   window.BrownyRewards = {
