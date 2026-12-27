@@ -1,0 +1,43 @@
+{
+ "type": "browny-listening",
+ "tests": {
+  "de1": [
+   "155XYZ-lyKTTzqMJoIfQmPZyonEatrx6i",
+   "1wLEs38b1s8rIUthD6PvhSIwCVUV3k-Hy",
+   "1ef91iU0cM8JQxw_naYa3cJigjCwt1cLd",
+   "1WrCcTmJEgKArzdEYt1zmETYAj_jocVGY",
+   "19EgtDBGGBxKdHO-QZHhoc85yO1FQd8xk",
+   "1Lb9fF3hkikbJv_2Klkqs2-e-ElKbHJ9Q"
+  ],
+  "de2": [
+   "1GMK5A7LjPG10fdY3_yPq7WB8MMBu13EP",
+   "1mwHsR_oHeJuRcwUMNTqmHkObvimAtd3T",
+   "1nJ2Uqa9AaIR1cYmQ_eAGOXXcAjEcU7jn",
+   "1V78kl8Zz1_tedGqT7OZaMtaOqqfllJPJ",
+   "1asrNcg5oTgg_QS6UBzNL8AWMsWxq91Y3"
+  ],
+  "de3": [
+   "1mXpvoxJY8-wwwm37zivmoQajR4wl6cnY",
+   "1AE89Rb7mn-pDJ3rs-jW9WzDhbFUKrkjr",
+   "1VwPIgarpJ93PVZ0ipfu5g48H1VGrdb1y",
+   "1VtwH0OEy-9HTl1EEiU-dAj7OR5UlqXcL",
+   "10hpphYKrKz4HyeTtOjrz0IMFh5X_Ct_M",
+   "1_1kTbGd7QaFTId-kS988A4cgw-_hDpwj"
+  ],
+  "de4": [
+   "1CMoaafxbB1-dporlX9NlV05IfnDh0jfZ",
+   "1rw_Nwx4lqjFnR86g_jtu5E9fACWQGXG0",
+   "1fTchJLGiQrN6GAV5Lq1595WFNQ3VZHkl",
+   "1qTRLNQq3ST-HVkimeOqOlFsbXo1iJxvC",
+   "1crzJBC76WIR-h6GhQ2Qo-NmevHLe9YAZ",
+   "1LFU5YlBGabOqwqGSOPuuPUmaSLpm7BiK",
+   "1i84ig7_sdjE_G0boJD4I22axrAjzd3SO"
+  ],
+  "de6": [
+   "1LH-CoOLXMsfApDTdNisj-juPteXvtVri",
+   "13iBpqCYKjy4Ge9eJiGi8WHQURkutv0IK",
+   "1JLKkQVUtQZOI9O5WMBNsikXfzsXYUAX3",
+   "1Ytc5TNoLbPhv2sSPPN0-qpNtmDqWnH0i"
+  ]
+ }
+}

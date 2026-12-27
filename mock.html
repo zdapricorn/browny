@@ -146,7 +146,7 @@ h1,h2,h3{font-family:var(--font-display);font-weight:600;margin:0;text-wrap:bala
         return `<button class="test" data-t="${t.id}"><b>${esc(t.name)}</b>${tot ? `<strong>${range(tot)}</strong>` : '<span></span>'}<span class="soft">${tot ? 'Đã thi xong cả 3 phần' : n ? `Đã xong ${n}/3 phần` : a ? `Đang làm dở, đã chọn ${a} câu` : '140 câu · khoảng 115 phút'}</span></button>`; }).join('')}
         <div class="panel"><p class="soft">${hasL ? 'Đề và danh sách bài nghe đã lưu trên máy này.' : 'Chưa có danh sách bài nghe. Chọn file browny-nghe.json để xem video nghe ngay trong app.'}</p>${picker(hasL ? 'Nạp lại hoặc thêm file đề' : 'Thêm file bài nghe', true)}</div>`
       : `<div class="panel"><h2>Nạp bộ đề vào máy</h2>
-        <ol class="steps"><li>Tải file đề Excel (combo_6_de.xlsx) từ Google Drive về máy.</li><li>Tải thêm file browny-nghe.json để có phần nghe.</li><li>Bấm nút dưới đây và chọn cả hai file.</li></ol>
+        <ol class="steps"><li>Lần đầu mở, app tự nạp bộ đề vào máy. Đợi khoảng 10 giây là xong.</li><li>Chỉ cần làm một lần: lần sau mở không cần mạng vẫn thi được Structure và Reading.</li><li>Muốn thay bằng file đề khác, bấm nút dưới đây.</li></ol>
         ${picker('Chọn file đề')}<p class="soft">Chỉ cần làm một lần. Đề được lưu riêng trên máy này, không gửi đi đâu, và phần Structure, Reading làm được cả khi không có mạng.</p></div>`}`;
     bindPick(); $$('[data-t]').forEach(b => b.onclick = () => detail(b.dataset.t));
   }
@@ -252,7 +252,17 @@ h1,h2,h3{font-family:var(--font-display);font-weight:600;margin:0;text-wrap:bala
     $('#n').onclick = () => section(t, next); $('#later').onclick = () => detail(t.id);
   }
 
-  async function boot() { try { tests = (await BrownyExam.list()).sort((a, b) => a.no - b.no); } catch (e) { tests = []; } home(); }
+  async function autoload() {
+    try {
+      const have = (await BrownyExam.list()).length, link = Object.keys(S.links).length;
+      if (have && link) return;
+      const [x, j] = await Promise.all([fetch('combo_6_de.xlsx'), fetch('browny-nghe.json')]);
+      if (!x.ok || !j.ok) return;
+      if (!have) await BrownyExam.save(await BrownyExam.parse(await x.arrayBuffer()));
+      if (!link) { const o = await j.json(); S.links = o.tests || {}; save(); }
+    } catch (e) {}
+  }
+  async function boot() { try { await autoload(); tests = (await BrownyExam.list()).sort((a, b) => a.no - b.no); } catch (e) { tests = []; } home(); }
   boot();
 })();
 </script>
