@@ -780,7 +780,7 @@ body { margin: 0; }
   document.querySelectorAll('.nav button').forEach(b => b.onclick = () => {
     if (b.dataset.tab === 'home') renderHome();
     else if (b.dataset.tab === 'mistakes') renderMistakes();
-    else toast('Thi thử full 115 phút sẽ có ở bản V2');
+    else location.href = 'mock.html';
   });
 
   document.addEventListener('keydown', e => {

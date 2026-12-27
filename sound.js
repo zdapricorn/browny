@@ -194,7 +194,7 @@
   function place() {
     if (!fab) return;
     // Step aside while a bottom sheet, word popup or celebration is on screen.
-    const covered = document.querySelector('.sheet.show, .pop.show, .bw-ov');
+    const covered = document.querySelector('.sheet.show, .pop.show, .bw-ov, .top.run');
     fab.style.display = covered ? 'none' : '';
     if (covered && panel) { panel.remove(); panel = null; }
     const b = bottomOffset();

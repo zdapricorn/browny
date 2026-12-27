@@ -77,6 +77,7 @@
     { id: 'listener', name: 'Đôi tai thính', desc: 'Làm xong một đề Luyện nghe 50 câu', icon: 'ear', color: '#3E7CC0', ok: () => K('listening') >= 1 },
     { id: 'reader', name: 'Mọt sách nhỏ', desc: 'Làm xong 3 bài Đọc hiểu', icon: 'book', color: '#2F9468', ok: () => K('reading') >= 3 },
     { id: 'ets', name: 'Thi thử như thật', desc: 'Chấm xong một đề Reading ETS', icon: 'book', color: '#7B4B2E', ok: () => K('ets') >= 1 },
+    { id: 'mock', name: 'Chiến binh phòng thi', desc: 'Thi xong trọn một đề thi thử', icon: 'trophy', color: '#3E7CC0', ok: () => K('mock') >= 1 },
     { id: 'vocab', name: 'Kho từ vựng', desc: 'Học xong 5 buổi từ vựng', icon: 'cards', color: '#C48A1E', ok: () => K('vocab') + K('quiz') >= 5 },
   ];
   function checkBadges() {
