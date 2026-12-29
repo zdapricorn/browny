@@ -12,15 +12,17 @@
  */
 (function () {
   const KEY = 'browny-rewards-v1';
-  const DAY = 86400000;
   const dayStr = t => { const d = new Date(t); return `${d.getFullYear()}-${String(d.getMonth() + 1).padStart(2, '0')}-${String(d.getDate()).padStart(2, '0')}`; };
   const today = () => dayStr(Date.now());
-  const yesterday = () => dayStr(Date.now() - DAY);
+  const yesterday = () => { const d = new Date(); return dayStr(new Date(d.getFullYear(), d.getMonth(), d.getDate() - 1)); };
 
-  let S = { streak: 0, best: 0, lastDay: '', xp: 0, combo: 0, bestCombo: 0, greeted: '',
-    totals: { lessons: 0, correct: 0, answered: 0, perfect: 0, kinds: {} }, badges: {} };
-  try { const raw = localStorage.getItem(KEY); if (raw) { const o = JSON.parse(raw); S = { ...S, ...o, totals: { ...S.totals, ...(o.totals || {}) } }; } } catch (e) {}
-  const save = () => { try { localStorage.setItem(KEY, JSON.stringify(S)); } catch (e) {} };
+  const TOTALS = { lessons: 0, correct: 0, answered: 0, perfect: 0, kinds: {} };
+  const S = Browny.load(KEY, { streak: 0, best: 0, lastDay: '', xp: 0, combo: 0, bestCombo: 0, greeted: '', totals: TOTALS, badges: {}, days: [], now: {} });
+  S.totals = { ...TOTALS, ...S.totals }; if (!S.totals.kinds) S.totals.kinds = {};
+  if (!S.days.length && S.lastDay) { const p = S.lastDay.split('-').map(Number); for (let i = Math.min(S.streak, 60) - 1; i >= 0; i--) S.days.push(dayStr(new Date(p[0], p[1] - 1, p[2] - i))); }
+  const save = () => Browny.store(KEY, S);
+  // What was done today: number of answers and finished lessons by kind.
+  const now = () => { if (S.now.day !== today()) S.now = { day: today(), n: 0, kinds: {}, fresh: false }; return S.now; };
 
   // A streak still counts today if the last study day was yesterday; older than that, it has lapsed.
   const liveStreak = () => (S.lastDay === today() || S.lastDay === yesterday()) ? S.streak : 0;
@@ -29,7 +31,7 @@
     if (S.lastDay === t) return false;
     S.streak = S.lastDay === yesterday() ? S.streak + 1 : 1;
     S.best = Math.max(S.best, S.streak);
-    S.lastDay = t;
+    S.lastDay = t; S.days = [...S.days, t].slice(-90);
     return true;
   }
 
@@ -118,10 +120,10 @@
   .bw-toast{position:fixed;left:50%;top:calc(14px + env(safe-area-inset-top,0px));z-index:99;transform:translate(-50%,-30px);opacity:0;display:flex;gap:8px;align-items:center;padding:10px 16px;border-radius:999px;background:#FDF0D5;color:#7B4B2E;font-weight:800;font-size:14.5px;box-shadow:0 6px 20px rgba(0,0,0,.15);transition:.35s cubic-bezier(.3,1.5,.5,1);pointer-events:none;max-width:calc(100% - 32px);font-family:var(--font-body,"Nunito",system-ui,sans-serif)}
   .bw-toast.show{transform:translate(-50%,0);opacity:1}
   .bw-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(96px,1fr));gap:10px}
-  .bw-tile{display:flex;flex-direction:column;align-items:center;gap:6px;padding:12px 6px;border-radius:18px;background:var(--surface,#fff);border:2px solid var(--line,#E8DDD4);text-align:center;font-weight:800;font-size:12px;line-height:1.25}
+  .bw-tile{display:flex;flex-direction:column;align-items:center;gap:6px;padding:12px 6px;border-radius:18px;background:var(--surface,#fff);border:2px solid var(--line,#E8DDD4);text-align:center;font-weight:800;font-size:13px;line-height:1.25}
   .bw-tile .ic{width:46px;height:46px;border-radius:50%;display:grid;place-items:center;background:var(--surface-2,#F3ECE6)}
-  .bw-tile.locked{opacity:.45}.bw-tile.locked svg{filter:grayscale(1)}
-  .bw-tile small{font-weight:700;color:var(--fg-soft,#87736A);font-size:10.5px}
+  .bw-tile.locked{color:var(--fg-soft)}.bw-tile.locked .ic{opacity:.5}.bw-tile.locked svg{filter:grayscale(1)}
+  .bw-tile small{font-weight:700;color:var(--fg-soft,#87736A);font-size:12px}
   @media (prefers-reduced-motion:reduce){.bw-ov *,.bw-heart,.bw-conf{animation-duration:.001ms!important;animation-iteration-count:1!important}}
   `;
   function injectCSS() { if (document.getElementById('bw-css')) return; const s = document.createElement('style'); s.id = 'bw-css'; s.textContent = css; document.head.appendChild(s); }
@@ -164,7 +166,10 @@
 
   /* ---------- Public API ---------- */
   const sfx = name => { try { window.BrownySound && BrownySound.play(name); } catch (e) {} };
+  // Five answers make a study day, even when the lesson is left unfinished.
+  function studied() { const d = now(); d.n++; if (d.n >= 5 && touch()) { d.fresh = true; toast('Hôm nay mẹ đã có một ngày học rồi!', 'flame', '#F2884B'); } save(); }
   function answer(ok) {
+    studied();
     sfx(ok ? 'correct' : 'wrong');
     if (ok) {
       S.combo++; S.bestCombo = Math.max(S.bestCombo, S.combo);
@@ -176,20 +181,23 @@
     save();
   }
 
-  function finish({ kind, correct, total, onClose } = {}) {
+  // quiet: record only, no celebration (between two sections of a mock test). shown: numbers to display when they differ from the ones to credit.
+  function finish({ kind, correct, total, onClose, quiet, shown } = {}) {
     injectCSS();
-    const t = S.totals;
-    const newDay = touch();
+    const t = S.totals, d = now();
+    const newDay = touch() || d.fresh; d.fresh = false; d.kinds[kind] = (d.kinds[kind] || 0) + 1;
     t.lessons++; t.correct += correct; t.answered += total;
     t.kinds[kind] = (t.kinds[kind] || 0) + 1;
-    const ratio = total ? correct / total : 0, perfect = total >= 5 && correct === total;
+    const perfect = total >= 5 && correct === total;
     if (perfect) t.perfect++;
     const gained = correct * 10 + 20 + (perfect ? 50 : 0) + (newDay ? 30 : 0);
     S.xp += gained;
     const fresh = checkBadges();
     save();
+    if (quiet) return { gained, badges: fresh };
+    if (shown) { correct = shown.correct; total = shown.total; }
 
-    const tier = perfect ? 'perfect' : ratio >= .7 ? 'good' : ratio >= .5 ? 'ok' : 'low';
+    const ratio = total ? correct / total : 0, tier = perfect ? 'perfect' : ratio >= .7 ? 'good' : ratio >= .5 ? 'ok' : 'low';
     const ov = document.createElement('div'); ov.className = 'bw-ov'; ov.setAttribute('role', 'dialog'); ov.setAttribute('aria-label', 'Lời nhắn của Nie');
     ov.innerHTML = `<div class="bw-card">
       ${BEAR}
@@ -229,22 +237,25 @@
 
   // Offline support: only on the real site (GitHub Pages) or a local test server, never inside the Claude preview frame.
   if ('serviceWorker' in navigator && /(^|\.)github\.io$|^localhost$/.test(location.hostname)) {
+    const had = !!navigator.serviceWorker.controller;
     addEventListener('load', async () => {
       try {
         const reg = await navigator.serviceWorker.register('sw.js');
         reg.update().catch(() => {});
         setInterval(() => reg.update().catch(() => {}), 10 * 60 * 1000);
-        let refreshed = false;
+        // The first install needs no reload; a later update waits until no exercise is open.
+        let first = !had, refreshed = false;
         navigator.serviceWorker.addEventListener('controllerchange', () => {
-          if (refreshed) return; refreshed = true; location.reload();
+          if (first) { first = false; return; }
+          if (refreshed) return; refreshed = true; Browny.reload();
         });
       } catch (e) {}
     });
   }
 
   window.BrownyRewards = {
-    answer, finish, greeting, badgesHTML, toast,
+    answer, studied, finish, greeting, badgesHTML, toast,
     nie: tier => pick(NIE[tier] || NIE.hello),
-    summary: () => ({ streak: liveStreak(), best: S.best, xp: S.xp, totals: S.totals, badges: Object.keys(S.badges).length, badgeTotal: BADGES.length, studiedToday: S.lastDay === today() }),
+    summary: () => ({ streak: liveStreak(), best: S.best, xp: S.xp, totals: S.totals, badges: Object.keys(S.badges).length, badgeTotal: BADGES.length, studiedToday: S.lastDay === today(), days: S.days, today: now() }),
   };
 })();

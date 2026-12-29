@@ -17,7 +17,7 @@
 <style>
 /* Browny system, exam-room mode: quiet surfaces, no motion while answering. */
 :root {
-  --bg:#FBF7F4; --surface:#FFFFFF; --surface-2:#F3ECE6; --line:#E8DDD4; --fg:#3B2A21; --fg-soft:#87736A; --brown:#7B4B2E; --brown-deep:#5A3420; --on-brown:#FFF8F2;
+  --bg:#FBF7F4; --surface:#FFFFFF; --surface-2:#F3ECE6; --line:#E8DDD4; --fg:#3B2A21; --fg-soft:#6F5C52; --brown:#7B4B2E; --brown-deep:#5A3420; --on-brown:#FFF8F2;
   --honey:#F2B654; --honey-soft:#FDF0D5; --mint:#4FB98F; --mint-soft:#E2F5EC; --mint-ink:#1F7F5B; --coral:#E9705E; --coral-soft:#FCE8E4; --coral-ink:#B8412F;
   --font-display:"Baloo 2","Nunito",ui-rounded,system-ui,sans-serif; --font-body:"Nunito",ui-rounded,system-ui,-apple-system,"Segoe UI",sans-serif; color-scheme:light;
 }
@@ -78,6 +78,14 @@ h1,h2,h3{font-family:var(--font-display);font-weight:600;margin:0;text-wrap:bala
 .row .opt{justify-content:center;padding:4px}.row.no .n{color:var(--coral-ink)}.row.ok .n{color:var(--mint-ink)}
 .map{display:grid;grid-template-columns:repeat(auto-fill,minmax(40px,1fr));gap:6px}.map button{height:40px;border-radius:10px;border:2px solid var(--line);font-weight:800;font-size:13px;color:var(--fg-soft);font-variant-numeric:tabular-nums}
 .map .f{background:var(--surface-2);color:var(--fg)}.map .ok{background:var(--mint-soft);border-color:var(--mint);color:var(--mint-ink)}.map .no{background:var(--coral-soft);border-color:var(--coral);color:var(--coral-ink)}
+/* Question map: sits under the questions, and opens as a sheet from the button in the header. */
+@media(max-width:743px){.top.run{gap:6px}.top.run h1{font-size:17px;line-height:1.2}.top.run .back{padding:8px 4px}}
+.mapbtn{min-height:44px;padding:6px 12px;border-radius:12px;background:var(--surface-2);font-weight:800;font-size:14px;color:var(--brown);font-variant-numeric:tabular-nums}
+.veil{position:fixed;inset:0;z-index:29;background:rgba(30,20,12,.45)}.veil[hidden]{display:none}
+.aside.open{position:fixed;left:0;right:0;bottom:0;z-index:30;max-height:78dvh;overflow:auto;overscroll-behavior:contain;padding:16px 16px calc(20px + env(safe-area-inset-bottom,0px));background:var(--bg);border-radius:22px 22px 0 0}
+.why{font-weight:600;font-size:15px;padding:10px 12px;border-radius:12px;background:var(--surface-2)}.why b{display:block;font-size:13px;color:var(--brown)}
+.only{display:flex;align-items:center;gap:10px;font-weight:800;min-height:44px;cursor:pointer}.only input{width:22px;height:22px;accent-color:var(--brown)}
+.onlybad .q.ok,.onlybad .row.ok{display:none}
 /* iPad: the height check keeps phones held sideways on the phone layout. */
 @media(min-width:744px) and (min-height:600px){
   #app{max-width:820px;padding-left:max(24px,env(safe-area-inset-left,0px));padding-right:max(24px,env(safe-area-inset-right,0px))}
@@ -93,6 +101,7 @@ h1,h2,h3{font-family:var(--font-display);font-weight:600;margin:0;text-wrap:bala
 }
 @media(min-width: 900px) and (orientation: landscape) and (min-height:600px){
   .work.S{display:grid;grid-template-columns:minmax(0,1fr) 300px;gap:28px;align-items:start}
+  .work.S~.veil,.S-map{display:none}
   .work.S .aside{position:sticky;top:calc(76px + env(safe-area-inset-top,0px))}
   .lsplit{display:grid;grid-template-columns:minmax(0,1.2fr) minmax(0,1fr);gap:28px;align-items:start}
   .lvid{position:sticky;top:calc(76px + env(safe-area-inset-top,0px))}
@@ -102,9 +111,11 @@ h1,h2,h3{font-family:var(--font-display);font-weight:600;margin:0;text-wrap:bala
 </head>
 <body>
 <div id="app"></div>
+<script src="core.js"></script>
 <script src="sound.js"></script>
 <script src="rewards.js"></script>
 <script src="exam-import.js"></script>
+<script src="exam-notes.js"></script>
 <script>
 (() => {
   const L = 'ABCD', app = document.getElementById('app'), $ = s => app.querySelector(s), $$ = s => [...app.querySelectorAll(s)];
@@ -112,35 +123,34 @@ h1,h2,h3{font-family:var(--font-display);font-weight:600;margin:0;text-wrap:bala
   const BACK = '<svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M15 5l-7 7 7 7"/></svg>';
   const SECS = {
     L: { name: 'Listening', from: 1, to: 50, min: 0, note: '50 câu · theo video, khoảng 35 phút' },
-    S: { name: 'Structure & Written', from: 51, to: 90, min: 25, note: '40 câu · 25 phút' },
+    S: { name: 'Structure & Written', short: 'Structure', from: 51, to: 90, min: 25, note: '40 câu · 25 phút' },
     R: { name: 'Reading', from: 91, to: 140, min: 55, note: '50 câu · 55 phút' },
   };
   const ORDER = ['L', 'S', 'R'];
-  // Number-right → converted score ranges, from the ETS Level 1 practice book. Section 2 has 40 questions, so its top row starts at 36.
-  const ROWS = [48, 45, 42, 39, 36, 33, 30, 27, 24, 21, 18, 15, 12, 9, 0];
-  const S2 = [[63,68],[59,61],[56,58],[53,55],[50,52],[48,49],[45,47],[42,44],[38,40],[32,36],[31,31]];
-  const SCALE = {
-    L: [[64,68],[59,62],[56,58],[54,56],[52,54],[51,52],[49,50],[48,49],[46,47],[45,46],[43,44],[40,42],[36,39],[32,33],[31,31]],
-    S: [S2[0], S2[0], S2[0], S2[0], ...S2],
-    R: [[65,67],[62,64],[59,61],[57,58],[55,56],[53,54],[51,52],[49,50],[47,48],[44,46],[41,43],[37,40],[31,35],[31,31],[31,31]],
-  };
-  const scale = (k, n) => SCALE[k][ROWS.findIndex(m => n >= m)];
-  const range = ([a, b]) => a === b ? `${a}` : `${a}–${b}`;
+  const NOTES = window.BROWNY_EXAM_NOTES;
+  const scale = Browny.range, range = Browny.show;
 
   const KEY = 'browny-mock-v1';
-  let S = { links: {}, tests: {} };
-  try { S = { ...S, ...JSON.parse(localStorage.getItem(KEY) || '{}') }; } catch (e) {}
-  const save = () => { try { localStorage.setItem(KEY, JSON.stringify(S)); } catch (e) {} };
-  const st = id => S.tests[id] || (S.tests[id] = { ans: {}, done: {}, full: false, end: null });
-  let tests = [], timer = null, urls = [];
-  const reset = wide => { clearInterval(timer); timer = null; urls.forEach(URL.revokeObjectURL); urls = []; app.classList.toggle('wide', !!wide); };
+  const S = Browny.load(KEY, { links: {}, tests: {} });
+  const save = () => Browny.store(KEY, S);
+  function st(id) {
+    const s = S.tests[id] || (S.tests[id] = {});
+    s.ans = s.ans || {}; s.done = s.done || {}; s.left = s.left || {};
+    // Older versions kept one wall-clock deadline: carry over what was left, forget it if it ran out while away.
+    if (s.end) { const l = s.end.at - Date.now(); if (l > 0 && !s.done[s.end.k]) s.left[s.end.k] = l; delete s.end; }
+    return s;
+  }
+  let tests = [], timer = null, urls = [], onlyBad = false, loading = true, failed = '';
+  const reset = wide => { if (timer) timer.stop(); timer = null; urls.forEach(URL.revokeObjectURL); urls = []; app.classList.toggle('wide', !!wide); };
   const right = (t, k) => { let c = 0; for (let n = SECS[k].from; n <= SECS[k].to; n++) if (st(t.id).ans[n] && st(t.id).ans[n] === t.key[n - 1]) c++; return c; };
   function totals(t) {
     const d = st(t.id).done; if (!ORDER.every(k => d[k])) return null;
     const r = ORDER.map(k => scale(k, right(t, k)));
     return [0, 1].map(i => Math.round(r.reduce((s, x) => s + x[i], 0) * 10 / 3));
   }
-  const armed = (b, msg) => { if (b.dataset.sure) return true; b.dataset.sure = 1; b.textContent = msg; return false; };
+  // Second tap confirms, but not when it is only a double tap.
+  const armed = (b, msg) => { if (b.dataset.sure) return Date.now() - b.dataset.sure > 600; b.dataset.sure = Date.now(); b.textContent = msg; return false; };
+  const clearPart = (id, k) => { const s = st(id); for (let n = SECS[k].from; n <= SECS[k].to; n++) delete s.ans[n]; delete s.done[k]; delete s.left[k]; save(); };
 
   /* ---------- Import ---------- */
   async function importFiles(files) {
@@ -152,35 +162,49 @@ h1,h2,h3{font-family:var(--font-display);font-weight:600;margin:0;text-wrap:bala
           S.links = Object.fromEntries(Object.entries(j.tests).map(([k, v]) => [k, v.filter(x => /^[\w-]{20,}$/.test(x))])); save();
         } else await BrownyExam.save(await BrownyExam.parse(await f.arrayBuffer()));
       }
-      await boot();
+      await list(); home();
     } catch (e) { box.className = 'err'; box.textContent = `Chưa nạp được: ${e.message}`; }
   }
   const picker = (label, ghost) => `<label class="file"><input type="file" id="pick" multiple accept=".xlsx,.json,application/json,application/vnd.openxmlformats-officedocument.spreadsheetml.sheet"><span class="btn ${ghost ? 'ghost' : ''}">${label}</span></label><p id="msg" class="soft" hidden></p>`;
   const bindPick = () => { $('#pick').onchange = e => e.target.files.length && importFiles([...e.target.files]); };
 
+  const record = (t, k) => Browny.addScore(k, right(t, k), SECS[k].to - SECS[k].from + 1, t.name, st(t.id).done[k]);
+
   /* ---------- Home ---------- */
   function home() {
-    reset();
+    reset(); BrownySound.hold(false); Browny.busy(false);
+    tests.forEach(t => ORDER.forEach(k => st(t.id).done[k] && record(t, k)));
     const hasL = Object.keys(S.links).length;
-    app.innerHTML = `<div class="top"><a class="back" href="index.html">${BACK}Browny</a><h1>Thi thử</h1></div>
+    app.innerHTML = `<div class="top"><a class="back" href="index.html">${BACK}Browny</a><h1>Thi thử</h1><span data-sound></span></div>
       ${tests.length ? `<div class="tests">${tests.map(t => { const s = st(t.id), tot = totals(t), n = ORDER.filter(k => s.done[k]).length, a = Object.keys(s.ans).length;
-        return `<button class="test" data-t="${t.id}"><b>${esc(t.name)}</b>${tot ? `<strong>${range(tot)}</strong>` : '<span></span>'}<span class="soft">${tot ? 'Đã thi xong cả 3 phần' : n ? `Đã xong ${n}/3 phần` : a ? `Đang làm dở, đã chọn ${a} câu` : '140 câu · khoảng 115 phút'}</span></button>`; }).join('')}</div>
-        <div class="panel"><p class="soft">${hasL ? 'Đề và danh sách bài nghe đã lưu trên máy này.' : 'Chưa có danh sách bài nghe. Chọn file browny-nghe.json để xem video nghe ngay trong app.'}</p>${picker(hasL ? 'Nạp lại hoặc thêm file đề' : 'Thêm file bài nghe', true)}</div>`
-      : `<div class="panel"><h2>Nạp bộ đề vào máy</h2>
-        <ol class="steps"><li>Lần đầu mở, app tự nạp bộ đề vào máy. Đợi khoảng 10 giây là xong.</li><li>Chỉ cần làm một lần: lần sau mở không cần mạng vẫn thi được Structure và Reading.</li><li>Muốn thay bằng file đề khác, bấm nút dưới đây.</li></ol>
-        ${picker('Chọn file đề')}<p class="soft">Chỉ cần làm một lần. Đề được lưu riêng trên máy này, không gửi đi đâu, và phần Structure, Reading làm được cả khi không có mạng.</p></div>`}`;
-    bindPick(); $$('[data-t]').forEach(b => b.onclick = () => detail(b.dataset.t));
+        return `<button class="test" data-t="${t.id}"><b>${esc(t.name)}</b>${tot ? `<strong>${range(tot)}</strong>` : '<span></span>'}<span class="soft">${tot ? 'Đã thi xong cả 3 phần' : n ? `Đã xong ${n}/3 phần` : a ? `Đang làm dở, đã chọn ${a} câu` : '140 câu · khoảng 115 phút'}</span>${NOTES.same(t.id) ? `<span class="soft">${NOTES.same(t.id)}</span>` : ''}</button>`; }).join('')}</div>
+        <div class="panel"><p class="soft">${loading && !hasL ? 'Đang nạp bài nghe…' : hasL ? 'Đề và danh sách bài nghe đã lưu trên máy này.' : 'Chưa có danh sách bài nghe. Chọn file browny-nghe.json để xem video nghe ngay trong app.'}</p>${picker(hasL ? 'Nạp lại hoặc thêm file đề' : 'Thêm file bài nghe', true)}</div>`
+      : loading ? '<div class="panel"><h2>Đang nạp bộ đề…</h2><p class="soft">Lần đầu mất khoảng 10 giây. Những lần sau mở là có ngay.</p></div>'
+      : `${failed ? `<div class="err">${esc(failed)}</div><button class="btn" id="retry">Thử lại</button>` : ''}<div class="panel"><h2>Nạp bộ đề vào máy</h2>
+        <ol class="steps"><li>Lần đầu cần có mạng để app tự nạp đề.</li><li>Lần sau không cần mạng vẫn thi được Structure và Reading.</li><li>Muốn dùng file đề khác thì bấm nút dưới đây.</li></ol>
+        ${picker('Chọn file đề')}</div>`}`;
+    if ($('#pick')) bindPick(); if ($('#retry')) $('#retry').onclick = boot; $$('[data-t]').forEach(b => b.onclick = () => detail(b.dataset.t));
   }
 
   /* ---------- One test ---------- */
+  // The three topics with the most wrong answers in the sections already handed in.
+  function weak(t) {
+    const s = st(t.id), c = {};
+    ['S', 'R'].forEach(k => { if (s.done[k]) for (let n = SECS[k].from; n <= SECS[k].to; n++) { const x = NOTES.note(t.id, n); if (x && s.ans[n] && s.ans[n] !== t.key[n - 1]) c[x[0]] = (c[x[0]] || 0) + 1; } });
+    return Object.entries(c).sort((a, b) => b[1] - a[1]).slice(0, 3);
+  }
   function detail(id) {
-    reset(); const t = tests.find(x => x.id === id), s = st(id), tot = totals(t), going = Object.keys(s.ans).length || s.end;
+    reset(); BrownySound.hold(false); Browny.busy(false);
+    const t = tests.find(x => x.id === id), s = st(id), tot = totals(t), going = Object.keys(s.ans).length || Object.keys(s.left).length;
+    const bad = weak(t);
     const next = ORDER.find(k => !s.done[k]);
     app.innerHTML = `<div class="top"><button class="back" id="b">${BACK}Các đề</button><h1>${esc(t.name)}</h1></div>
       ${tot ? `<div class="panel"><p class="soft">Điểm TOEFL ITP ước tính</p><div class="total">${range(tot)}</div><p class="soft">Quy đổi theo bảng trong sách luyện thi ETS. Mỗi đề thật có bảng riêng nên điểm thi có thể lệch.</p></div>`
         : `<button class="btn" id="full">${s.full && going ? `Thi tiếp: ${SECS[next].name}` : 'Thi cả đề'}</button>`}
       <div class="panel" style="gap:0">${ORDER.map(k => { const d = s.done[k], c = d && right(t, k), n = SECS[k].to - SECS[k].from + 1;
-        return `<div class="sec"><div><b>${SECS[k].name}</b><span class="soft">${d ? `${c}/${n} câu đúng · ${range(scale(k, c))} điểm` : SECS[k].note}</span></div><button class="go" data-k="${k}">${d ? 'Xem lại' : 'Làm riêng'}</button></div>`; }).join('')}</div>
+        return `<div class="sec"><div><b>${SECS[k].name}</b><span class="soft">${d ? `${c}/${n} câu đúng · ${range(scale(k, c))} điểm` : SECS[k].note + (s.left[k] ? ` · còn ${Browny.fmt(s.left[k])}` : '')}</span></div><button class="go" data-k="${k}">${d ? 'Xem lại' : s.left[k] ? 'Làm tiếp' : 'Làm riêng'}</button></div>`; }).join('')}</div>
+      ${bad.length ? `<div class="panel"><h2>Nên ôn trước</h2>${bad.map(([n, c]) => `<p class="soft"><b style="color:var(--fg)">${esc(n)}</b>: sai ${c} câu</p>`).join('')}</div>` : ''}
+      <p class="soft">Thoát ra giữa chừng thì đồng hồ tạm dừng và bài được lưu.</p>
       ${going || Object.keys(s.done).length ? '<button class="btn ghost" id="redo">Làm lại đề này từ đầu</button>' : ''}`;
     $('#b').onclick = home;
     const f = $('#full'); if (f) f.onclick = () => { s.full = true; section(t, next); };
@@ -189,24 +213,11 @@ h1,h2,h3{font-family:var(--font-display);font-weight:600;margin:0;text-wrap:bala
   }
 
   /* ---------- Section runner (also used for review) ---------- */
-  // Underline the four parts of a Written Expression sentence. A part is matched as whole words, in order A–D;
-  // when it could sit in more than one place it is left without an underline (the button still shows its text).
-  function marked(text, options) {
-    const norm = x => x.toLowerCase().replace(/[’‘]/g, "'"), hay = norm(text), word = c => /[a-z0-9]/.test(c || '');
-    const need = options.map(o => norm((o || '').trim().replace(/[.,;:]+$/, '')));
-    const spots = need.map(o => { const r = []; for (let k = o ? hay.indexOf(o) : -1; k >= 0; k = hay.indexOf(o, k + 1)) if (!(word(hay[k - 1]) && word(o[0])) && !(word(hay[k + o.length]) && word(o[o.length - 1]))) r.push(k); return r; });
-    const seen = [new Set(), new Set(), new Set(), new Set()];
-    const walk = (i, min, acc) => { if (i === 4) { acc.forEach((k, x) => seen[x].add(k)); return; } spots[i].forEach(k => k >= min && walk(i + 1, k + need[i].length, [...acc, k])); };
-    walk(0, 0, []);
-    let out = '', p = 0;
-    seen.forEach((set, i) => { if (set.size !== 1) return; const [k] = set, e = k + need[i].length; out += `${esc(text.slice(p, k))}<u>${esc(text.slice(k, e))}<sub>${L[i]}</sub></u>`; p = e; });
-    return out + esc(text.slice(p));
-  }
   function section(t, k, part = 0) {
     reset(true); window.scrollTo(0, 0);
     const s = st(t.id), sec = SECS[k], done = !!s.done[k];
-    if (k === 'L' && !done && window.BrownySound && BrownySound.settings().music) BrownySound.music(false);
-    if (!done && sec.min && (!s.end || s.end.k !== k)) s.end = { k, at: Date.now() + sec.min * 60000 };
+    BrownySound.hold(k === 'L'); Browny.busy(!done);
+    if (!done && sec.min && !s.left[k]) s.left[k] = sec.min * 60000;
     save();
     const cls = (n, x) => { const a = s.ans[n], c = t.key[n - 1]; return done ? (x === c ? 'right' : x === a ? 'wrong' : '') : x === a ? 'sel' : ''; };
     const state = n => done ? (s.ans[n] === t.key[n - 1] ? 'ok' : 'no') : '';
@@ -214,10 +225,10 @@ h1,h2,h3{font-family:var(--font-display);font-weight:600;margin:0;text-wrap:bala
     const row = n => `<div class="row ${state(n)}" id="q${n}"><span class="n">${n}</span>${[...L].map(x => opt(n, x)).join('')}</div>`;
     const card = n => {
       const q = t.questions[n]; if (!q) return `<div class="q ${state(n)}" id="q${n}"><div class="h"><span>Câu ${n}</span></div><p class="soft">File đề thiếu nội dung câu này.</p><div class="opts four">${[...L].map(x => opt(n, x)).join('')}</div></div>`;
-      const m = n >= 66 && n <= 90 && marked(q.text, q.options);
+      const m = n >= 66 && n <= 90 && Browny.marked(q.text, q.options), why = done && NOTES.note(t.id, n);
       return `<div class="q ${state(n)}" id="q${n}"><div class="h"><span>Câu ${n}</span>${done ? `<span>${s.ans[n] ? (state(n) === 'ok' ? 'Đúng' : 'Sai') : 'Chưa chọn'}</span>` : ''}</div>
         <div class="t">${m || esc(q.text).replace(/-{3,}/g, '<span aria-label="chỗ trống">________</span>')}</div>
-        <div class="opts ${m ? 'two' : ''}">${[...L].map((x, i) => opt(n, x, esc(q.options[i]))).join('')}</div></div>`;
+        <div class="opts ${m ? 'two' : ''}">${[...L].map((x, i) => opt(n, x, esc(q.options[i]))).join('')}</div>${why ? `<div class="why"><b>${esc(why[0])}</b>${esc(why[1])}</div>` : ''}</div>`;
     };
     const nums = (a, b) => Array.from({ length: b - a + 1 }, (_, i) => a + i);
     let body, parts = [];
@@ -234,40 +245,53 @@ h1,h2,h3{font-family:var(--font-display);font-weight:600;margin:0;text-wrap:bala
     } else {
       parts = t.passages.length ? t.passages : [{ from: 91, to: 140, images: [] }];
       const p = parts[part], src = p.images.map(b => { const u = URL.createObjectURL(b); urls.push(u); return u; });
-      body = `<div class="tabs">${parts.map((x, i) => `<button data-part="${i}" class="${i === part ? 'on' : ''}">Bài ${i + 1}</button>`).join('')}</div>
+      body = `<div class="tabs">${parts.map((x, i) => `<button data-part="${i}" class="${i === part ? 'on' : ''}">Bài ${i + 1}${done ? ` · sai ${nums(x.from, x.to).filter(n => state(n) === 'no').length}` : ''}</button>`).join('')}</div>
         <div class="split"><div class="left"><div class="pass" id="pass">${src.map((u, i) => `<img src="${u}" class="${i < src.length - 1 ? 't' : ''}" alt="${i < src.length - 1 ? 'Tên bài đọc' : `Bài đọc câu ${p.from} đến ${p.to}`}">`).join('')}</div>
         <button class="back" id="zoom" style="align-self:flex-start">Phóng to chữ</button></div><div class="qs">${nums(p.from, p.to).map(card).join('')}
         ${part < parts.length - 1 ? `<button class="btn ghost" data-part="${part + 1}">Sang bài ${part + 2}</button>` : ''}</div></div>`;
     }
     const partOf = n => k === 'R' ? parts.findIndex(p => n >= p.from && n <= p.to) : part;
-    app.innerHTML = `<div class="top run"><button class="back" id="b">${BACK}${done ? 'Kết quả' : 'Thoát'}</button><h1>${esc(t.name)} · ${sec.name}</h1>${!done && sec.min ? '<span class="clock" id="clock" role="timer"></span>' : ''}</div>
-      <div class="work ${k}"><div class="main">${body}</div><div class="aside"><div class="panel"><b>${done ? `${right(t, k)}/${sec.to - sec.from + 1} câu đúng` : 'Các câu đã chọn'}</b><div class="map">${nums(sec.from, sec.to).map(n => `<button data-go="${n}" class="${done ? state(n) : s.ans[n] ? 'f' : ''}">${n}</button>`).join('')}</div></div>
-      ${done ? '' : '<button class="btn" id="submit">Nộp phần này</button>'}</div></div>`;
+    app.innerHTML = `<div class="top run"><button class="back" id="b">${BACK}${done ? 'Kết quả' : 'Thoát'}</button><h1>${esc(t.name)} · ${sec.short || sec.name}</h1>${!done && sec.min ? '<span class="clock" id="clock" role="timer"></span>' : ''}<button class="mapbtn ${k}-map" id="map" aria-label="Mở bảng câu hỏi">Bảng câu</button></div>
+      <div class="work ${k} ${done && onlyBad ? 'onlybad' : ''}"><div class="main">${done ? `<label class="only"><input type="checkbox" id="only" ${onlyBad ? 'checked' : ''}>Chỉ xem câu sai (${sec.to - sec.from + 1 - right(t, k)})</label>` : ''}${body}${done ? '<button class="btn ghost" id="again">Làm lại phần này</button>' : ''}</div><div class="aside"><div class="panel"><b>${done ? `${right(t, k)}/${sec.to - sec.from + 1} câu đúng` : 'Các câu đã chọn'}</b><div class="map">${nums(sec.from, sec.to).map(n => `<button data-go="${n}" class="${done ? state(n) : s.ans[n] ? 'f' : ''}">${n}</button>`).join('')}</div></div>
+      ${done ? '' : '<button class="btn" id="submit">Nộp phần này</button>'}</div></div><div class="veil" id="veil" hidden></div>`;
+    const drawer = on => { $('.aside').classList.toggle('open', on); $('#veil').hidden = !on; };
+    $('#map').onclick = () => drawer(!$('.aside').classList.contains('open')); $('#veil').onclick = () => drawer(false);
     $('#b').onclick = () => detail(t.id);
     $$('[data-part]').forEach(b => b.onclick = () => { if (k === 'L') { part = +b.dataset.part; $('iframe').src = `https://drive.google.com/file/d/${parts[part]}/preview`; $('.video + p a').href = `https://drive.google.com/file/d/${parts[part]}/view`; $$('.tabs button').forEach((x, i) => x.classList.toggle('on', i === part)); } else section(t, k, +b.dataset.part); });
     const z = $('#zoom'); if (z) z.onclick = () => { z.textContent = $('#pass').classList.toggle('zoom') ? 'Thu nhỏ lại' : 'Phóng to chữ'; };
-    $$('[data-go]').forEach(b => b.onclick = () => { const n = +b.dataset.go, i = partOf(n); if (i !== part) section(t, k, i); document.getElementById(`q${n}`).scrollIntoView({ block: 'start' }); });
-    if (done) return;
+    $$('[data-go]').forEach(b => b.onclick = () => { drawer(false); const n = +b.dataset.go, i = partOf(n); if (i !== part) section(t, k, i); document.getElementById(`q${n}`).scrollIntoView({ block: 'start' }); });
+    if (done) {
+      $('#only').onchange = e => { onlyBad = e.target.checked; $('.work').classList.toggle('onlybad', onlyBad); };
+      $('#again').onclick = e => { if (armed(e.currentTarget, 'Bấm lần nữa để xoá bài làm phần này')) { clearPart(t.id, k); s.full = false; section(t, k); } };
+      return;
+    }
     $$('.opt').forEach(b => b.onclick = () => {
-      const n = b.dataset.n; if (s.ans[n] === b.dataset.x) delete s.ans[n]; else s.ans[n] = b.dataset.x; save();
+      const n = b.dataset.n; if (s.ans[n] === b.dataset.x) delete s.ans[n]; else { if (!s.ans[n]) BrownyRewards.studied(); s.ans[n] = b.dataset.x; } save();
       $$(`.opt[data-n="${n}"]`).forEach(o => o.classList.toggle('sel', o.dataset.x === s.ans[n])); $(`[data-go="${n}"]`).classList.toggle('f', !!s.ans[n]);
     });
     const submit = () => {
-      clearInterval(timer); s.done[k] = Date.now(); s.end = null; save();
-      const next = ORDER.find(x => !s.done[x]);
-      if (s.full && next) return between(t, k, next);
+      if (s.done[k]) return;
+      if (timer) timer.stop();
+      s.done[k] = Date.now(); delete s.left[k]; save(); record(t, k);
+      const next = ORDER.find(x => !s.done[x]), c = right(t, k), total = sec.to - sec.from + 1;
+      if (k !== 'L') Browny.miss.add(nums(sec.from, sec.to).filter(n => t.questions[n] && s.ans[n] && s.ans[n] !== t.key[n - 1]).map(n => ({ id: `m:${t.id}:${n}`, skill: k,
+        q: { kind: k === 'R' ? 'Reading' : n < 66 ? 'Structure' : 'Written Expression', text: t.questions[n].text, options: t.questions[n].options, answer: L.indexOf(t.key[n - 1]), src: `${t.name}, câu ${n}` } })));
+      // Each section is credited once; the last one closes the mock test with the score of all three.
+      const all = !next && { correct: ORDER.reduce((a, x) => a + right(t, x), 0), total: 140 };
+      if (s.full && next) { BrownyRewards.finish({ kind: 'mockpart', correct: c, total, quiet: true }); return between(t, k, next); }
       detail(t.id);
-      const ks = s.full ? ORDER : [k];
-      BrownyRewards.finish({ kind: s.full ? 'mock' : 'mockpart', correct: ks.reduce((a, x) => a + right(t, x), 0), total: ks.reduce((a, x) => a + SECS[x].to - SECS[x].from + 1, 0) });
+      BrownyRewards.finish({ kind: all ? 'mock' : 'mockpart', correct: c, total, shown: all || undefined });
     };
     $('#submit').onclick = e => { const left = nums(sec.from, sec.to).filter(n => !s.ans[n]).length; if (armed(e.currentTarget, left ? `Còn ${left} câu chưa chọn. Bấm lần nữa để nộp` : 'Bấm lần nữa để nộp')) submit(); };
-    if (sec.min) {
-      const tick = () => { const left = Math.ceil((s.end.at - Date.now()) / 1000), c = $('#clock'); if (left <= 0) return submit(); c.textContent = `${Math.floor(left / 60)}:${String(left % 60).padStart(2, '0')}`; c.classList.toggle('low', left < 300); };
-      timer = setInterval(tick, 500); tick();
-    }
+    if (sec.min) timer = Browny.clock({ left: s.left[k], save: ms => { if (!s.done[k]) { s.left[k] = ms; save(); } },
+      tick: ms => { s.left[k] = ms; const c = $('#clock'); if (c) { c.textContent = Browny.fmt(ms); c.classList.toggle('low', ms < 300000); } },
+      end: () => {
+        if (nums(sec.from, sec.to).some(n => s.ans[n])) { BrownyRewards.toast('Hết giờ! App nộp bài giúp mẹ rồi.'); return submit(); }
+        clearPart(t.id, k); detail(t.id); BrownyRewards.toast('Hết giờ mà chưa chọn câu nào, nên phần này chưa chấm.');
+      } });
   }
   function between(t, k, next) {
-    reset(); window.scrollTo(0, 0);
+    reset(); BrownySound.hold(false); Browny.busy(false); window.scrollTo(0, 0);
     app.innerHTML = `<div class="top"><h1>${esc(t.name)}</h1></div><div class="panel"><h2>Đã nộp ${SECS[k].name}</h2><p class="soft">Tiếp theo là ${SECS[next].name}: ${SECS[next].note}. ${SECS[next].min ? 'Đồng hồ chạy khi bấm nút.' : ''}</p>
       <button class="btn" id="n">Bắt đầu ${SECS[next].name}</button><button class="btn ghost" id="later">Nghỉ, làm tiếp sau</button></div>`;
     $('#n').onclick = () => section(t, next); $('#later').onclick = () => detail(t.id);
@@ -278,12 +302,18 @@ h1,h2,h3{font-family:var(--font-display);font-weight:600;margin:0;text-wrap:bala
       const have = (await BrownyExam.list()).length, link = Object.keys(S.links).length;
       if (have && link) return;
       const [x, j] = await Promise.all([fetch('combo_6_de.xlsx'), fetch('browny-nghe.json')]);
-      if (!x.ok || !j.ok) return;
+      if (!x.ok || !j.ok) throw 0;
       if (!have) await BrownyExam.save(await BrownyExam.parse(await x.arrayBuffer()));
       if (!link) { const o = await j.json(); S.links = o.tests || {}; save(); }
-    } catch (e) {}
+    } catch (e) { failed = 'Chưa nạp được bộ đề. Kiểm tra mạng rồi thử lại.'; }
   }
-  async function boot() { try { await autoload(); tests = (await BrownyExam.list()).sort((a, b) => a.no - b.no); } catch (e) { tests = []; } home(); }
+  const list = async () => { tests = (await BrownyExam.list()).sort((a, b) => a.no - b.no).map(NOTES.fix); };
+  async function boot() {
+    loading = true; failed = '';
+    try { await list(); const ready = tests.length && Object.keys(S.links).length; if (ready) loading = false; home(); if (ready) return; await autoload(); if (!tests.length) await list(); } catch (e) { failed = failed || 'Chưa nạp được bộ đề. Kiểm tra mạng rồi thử lại.'; }
+    loading = false; if (!$('#b')) home();
+  }
+  Browny.mountNav('mock');
   boot();
 })();
 </script>

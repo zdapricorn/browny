@@ -6,16 +6,23 @@
  * - Font Google được lưu lại khi tải lần đầu. Clip YouTube không lưu được nên phần Luyện nghe vẫn cần mạng.
  * Đổi VERSION mỗi khi đổi danh sách file để xoá bộ đệm cũ.
  */
-const VERSION = 'browny-v6';
+const VERSION = 'browny-v7';
 const CORE = [
-  './', 'index.html', 'questions.js', 'rewards.js', 'sound.js',
-  'listening.html', 'reading.html', 'reading-data.js', 'vocab.html', 'vocab-data.js', 'mock.html', 'exam-import.js', 'combo_6_de.xlsx', 'browny-nghe.json',
+  './', 'index.html', 'core.js', 'exam-notes.js', 'questions.js', 'rewards.js', 'sound.js',
+  'listening.html', 'reading.html', 'reading-data.js', 'vocab.html', 'vocab-data.js', 'mock.html', 'exam-import.js', 'browny-nghe.json',
   'manifest.webmanifest', 'icon-192.png', 'icon-512.png', 'apple-touch-icon.png', 'favicon-32.png',
 ];
+const EXAM = 'combo_6_de.xlsx';
 const FONT_HOSTS = ['fonts.googleapis.com', 'fonts.gstatic.com'];
 
 self.addEventListener('install', event => {
-  event.waitUntil(caches.open(VERSION).then(c => c.addAll(CORE.map(u => new Request(u, { cache: 'reload' })))).then(() => self.skipWaiting()));
+  event.waitUntil((async () => {
+    const c = await caches.open(VERSION);
+    await c.addAll(CORE.map(u => new Request(u, { cache: 'reload' })));
+    // The exam file is large and rarely changes: carry it over instead of downloading it again. Missing is fine, it is cached on first use.
+    const big = await caches.match(EXAM); if (big) await c.put(EXAM, big);
+    await self.skipWaiting();
+  })());
 });
 
 self.addEventListener('activate', event => {
@@ -36,6 +43,7 @@ self.addEventListener('fetch', event => {
   // Stale-while-revalidate: answer from cache, refresh the cache in the background.
   event.respondWith(caches.open(VERSION).then(async cache => {
     const cached = await cache.match(req, { ignoreSearch: sameOrigin });
+    if (cached && url.pathname.endsWith(EXAM)) return cached;
     const network = fetch(req).then(res => {
       if (res && (res.ok || res.type === 'opaque')) cache.put(req, res.clone());
       return res;

@@ -364,6 +364,419 @@
     ['how', 'what', 'that how', 'which'], 'A',
     'Cần từ nối mệnh đề danh từ chỉ cách thức: "how". Mệnh đề phía sau đã đủ thành phần nên "what" và "which" không hợp; "that how" thừa từ.');
 
+  /* ================= Bổ sung đợt 3 ================= */
+
+  /* Trạm 1 */
+  S('s1k', 1, 1, 'Thiếu chủ ngữ và động từ',
+    'In 1793, _____ the cotton gin, a machine that separated cotton fibers from seeds.',
+    ['Eli Whitney invented', 'invented by Eli Whitney', 'Eli Whitney inventing', 'the invention of Eli Whitney'], 'A',
+    'Câu còn thiếu cả chủ ngữ và động từ chính: "Eli Whitney invented". "Inventing" không phải động từ chia thì, còn "the invention of Eli Whitney" chỉ là cụm danh từ.');
+  S('s1l', 1, 1, 'Thiếu động từ chính',
+    'The human heart _____ about 100,000 times each day.',
+    ['beating', 'to beat', 'which beats', 'beats'], 'D',
+    'Chủ ngữ "The human heart" cần động từ chia thì: "beats". "Which beats" tạo mệnh đề quan hệ nên câu vẫn thiếu động từ chính.');
+  S('s1m', 1, 2, 'Because / Because of',
+    '_____ its high salt content, the Dead Sea allows swimmers to float easily.',
+    ['Because', 'Because of', 'Since it', 'Although'], 'B',
+    '"Its high salt content" chỉ là cụm danh từ, nên cần giới từ "Because of". "Because" và "Although" phải đi với mệnh đề.');
+  S('s1n', 1, 2, 'Liên từ tương phản',
+    '_____ penguins cannot fly, they are among the fastest swimmers of all birds.',
+    ['Despite', 'In spite of', 'Although', 'However,'], 'C',
+    '"Penguins cannot fly" là mệnh đề đầy đủ nên cần liên từ "Although". "Despite" và "In spite of" đi với danh từ; "However" là trạng từ, không nối được hai mệnh đề.');
+  S('s1o', 1, 2, 'There + be',
+    'In the deepest parts of the ocean, _____ no sunlight at all.',
+    ['it is', 'there is', 'is there', 'where is'], 'B',
+    'Để nói sự tồn tại dùng "there is": "there is no sunlight". Câu trần thuật mở đầu bằng cụm chỉ nơi chốn này không đảo thành "is there".');
+  S('s1p', 1, 3, 'Thiếu mệnh đề chính',
+    '_____ that bees perform a special dance to tell other bees where food is located.',
+    ['Discovered by Karl von Frisch', 'Karl von Frisch, who discovered', 'Karl von Frisch discovered', 'The discovery of Karl von Frisch'], 'C',
+    'Trước mệnh đề "that bees perform..." cần chủ ngữ và động từ chính: "Karl von Frisch discovered". Các phương án còn lại đều không có động từ chính.');
+  W('s1q', 1, 1, 'Thừa liên từ',
+    'Although [the tomato] is [usually served] as a vegetable, [but it is] botanically [a fruit].', 'C',
+    '"Although" đã nối hai mệnh đề nên phải bỏ "but". Sửa thành "it is".');
+  W('s1r', 1, 2, 'Thừa chủ ngữ',
+    '[Marie Curie], who [was born] in Poland, [she won] two Nobel Prizes [for] her research.', 'C',
+    'Chủ ngữ "Marie Curie" đã có, thêm "she" là lặp chủ ngữ. Sửa thành "won".');
+  W('s1s', 1, 2, 'Thiếu động từ chính',
+    'The Amazon River, [which] flows through Brazil, [carrying] more water [than] any [other] river in the world.', 'B',
+    'Sau mệnh đề quan hệ, chủ ngữ "The Amazon River" vẫn cần động từ chia thì. Sửa thành "carries".');
+  W('s1t', 1, 1, 'Thiếu động từ chính',
+    'Every year, [millions of] visitors [to travel] to Yellowstone National Park [to see] its geysers [and] hot springs.', 'B',
+    'Chủ ngữ "millions of visitors" cần động từ chia thì, không phải to-infinitive. Sửa thành "travel".');
+  W('s1u', 1, 2, 'Because / Because of',
+    '[Because] the high [cost] of silk, only wealthy families [in] medieval Europe [could afford] it.', 'A',
+    '"The high cost of silk" là cụm danh từ, không có động từ. Sửa thành "Because of".');
+  W('s1v', 1, 3, 'Despite / Although',
+    '[Despite] the Sahara receives very [little] rain, [some] plants manage [to survive] there.', 'A',
+    '"The Sahara receives..." là mệnh đề đầy đủ nên cần liên từ. Sửa "Despite" thành "Although".');
+
+  /* Trạm 2 */
+  S('s2k', 2, 1, 'That làm chủ ngữ',
+    'The heart is a muscle _____ pumps blood throughout the body.',
+    ['who', 'that', 'it', 'whose'], 'B',
+    '"A muscle" là vật và chỗ trống làm chủ ngữ của "pumps", nên dùng "that". "Who" dùng cho người; "whose" phải đứng trước danh từ.');
+  S('s2l', 2, 1, 'Đồng vị ngữ',
+    'Rachel Carson, _____, wrote Silent Spring in 1962.',
+    ['was a marine biologist', 'she was a marine biologist', 'who a marine biologist', 'a marine biologist'], 'D',
+    'Giữa hai dấu phẩy cần đồng vị ngữ là cụm danh từ: "a marine biologist". Câu đã có động từ chính "wrote"; phương án có "who" lại thiếu động từ.');
+  S('s2m', 2, 2, 'Mệnh đề quan hệ với where',
+    'The cave _____ the paintings were discovered is now closed to the public.',
+    ['where', 'which', 'that', 'in where'], 'A',
+    'Mệnh đề "the paintings were discovered" đã đủ thành phần nên cần trạng từ quan hệ chỉ nơi chốn "where" (= in which). "Which" và "that" thiếu giới từ "in".');
+  S('s2n', 2, 2, 'Rút gọn bị động',
+    'The Rosetta Stone, _____ in Egypt in 1799, helped scholars read hieroglyphs.',
+    ['was discovered', 'discovering', 'discovered', 'it was discovered'], 'C',
+    '"Discovered" là dạng rút gọn của "which was discovered" (bị động). "Was discovered" tạo thêm một động từ chính thứ hai trong câu.');
+  S('s2o', 2, 3, 'Giới từ + which',
+    'The temperature _____ water boils depends on air pressure.',
+    ['at which', 'which', 'at that', 'which at'], 'A',
+    'Nước sôi "at a temperature", nên mệnh đề quan hệ cần "at which". Sau giới từ không dùng "that".');
+  S('s2p', 2, 3, 'The first + to V',
+    'Valentina Tereshkova was the first woman _____ into space.',
+    ['traveled', 'travels', 'who travel', 'to travel'], 'D',
+    'Sau "the first + danh từ", mệnh đề quan hệ rút gọn thành to-infinitive: "to travel". "Who travel" sai vì động từ không hoà hợp với "the first woman".');
+  W('s2q', 2, 1, 'Who / Which',
+    'The geologist [which] studied the [rock samples] [concluded] that they [were] millions of years old.', 'A',
+    '"The geologist" là người, nên sửa "which" thành "who".');
+  W('s2r', 2, 2, 'Who / Whose',
+    'Emily Dickinson, [who] poems [were] mostly [published] after her death, [lived] in Massachusetts.', 'A',
+    'Đứng trước danh từ "poems" để chỉ sở hữu phải dùng "whose". Sửa thành "whose poems".');
+  W('s2s', 2, 2, 'Rút gọn bị động',
+    '[Many] of the spices [using] in Indian cooking [were] once traded [along] ancient sea routes.', 'B',
+    'Gia vị "được dùng" (bị động), nên dạng rút gọn phải là V3. Sửa thành "used".');
+  W('s2t', 2, 3, 'Thừa đại từ trong mệnh đề quan hệ',
+    'Archaeologists [working] in Peru [have found] textiles [that they are] [more than] two thousand years old.', 'C',
+    '"That" đã làm chủ ngữ của mệnh đề quan hệ, thêm "they" là thừa. Sửa thành "that are".');
+  W('s2u', 2, 2, 'Đồng vị ngữ và động từ chính',
+    'The platypus, [a mammal] [that] lays eggs, [living] in [eastern] Australia.', 'C',
+    'Phần giữa hai dấu phẩy là đồng vị ngữ, nên chủ ngữ "The platypus" vẫn thiếu động từ chính. Sửa thành "lives".');
+  W('s2v', 2, 3, 'Giới từ + which',
+    'Green plants [make] [their own] food [through] a process [that] light energy is changed into chemical energy.', 'D',
+    'Mệnh đề phía sau đã đủ chủ ngữ và động từ bị động, nên cần giới từ + "which". Sửa thành "by which" hoặc "in which".');
+
+  /* Trạm 3 */
+  S('s3k', 3, 1, 'Chủ ngữ bị ngăn cách',
+    'The sounds made by a humpback whale _____ for many miles underwater.',
+    ['travels', 'travel', 'traveling', 'has traveled'], 'B',
+    'Chủ ngữ thật là "The sounds" (số nhiều), không phải "whale", nên dùng "travel".');
+  S('s3l', 3, 2, 'Hiện tại hoàn thành với Since',
+    'Since 1990, the Hubble Space Telescope _____ more than a million observations.',
+    ['makes', 'making', 'was making', 'has made'], 'D',
+    '"Since + mốc thời gian" đi với hiện tại hoàn thành: "has made".');
+  S('s3m', 3, 2, 'Phân số + of',
+    'Two thirds of the island _____ covered by forest.',
+    ['is', 'are', 'being', 'have been'], 'A',
+    'Với phân số, động từ hoà hợp với danh từ sau "of": "the island" là số ít nên dùng "is".');
+  S('s3n', 3, 2, 'Either ... or',
+    'Either the teachers or the principal _____ the school library every morning.',
+    ['open', 'opening', 'opens', 'have opened'], 'C',
+    'Với "either ... or", động từ hoà hợp với chủ ngữ gần nhất là "the principal" (số ít), nên dùng "opens".');
+  S('s3o', 3, 3, 'Quá khứ hoàn thành',
+    'By the end of the nineteenth century, railroads _____ most major American cities.',
+    ['connect', 'had connected', 'have connected', 'connecting'], 'B',
+    '"By + mốc quá khứ" chỉ việc đã hoàn tất trước mốc đó, nên dùng quá khứ hoàn thành: "had connected".');
+  W('s3p', 3, 1, 'Chủ ngữ bị ngăn cách',
+    'The [leaves] of the maple tree [turns] red and [orange] [in] autumn.', 'B',
+    'Chủ ngữ là "The leaves" (số nhiều), không phải "tree". Sửa thành "turn".');
+  W('s3q', 3, 1, 'Thì quá khứ',
+    'The first modern Olympic Games [take place] in Athens [in 1896], [when] athletes [from] several nations competed.', 'A',
+    'Mốc "in 1896" là quá khứ, nên động từ phải chia quá khứ đơn. Sửa thành "took place".');
+  W('s3r', 3, 2, 'Danh từ tận cùng -s nhưng số ít',
+    'Physics, [one of] the oldest [academic] subjects, [deal with] matter, energy, and the relationship [between] them.', 'C',
+    'Tên môn học "Physics" là số ít dù có "-s". Sửa thành "deals with".');
+  W('s3s', 3, 2, 'Each of',
+    '[Each] [of the] species on the island [have adapted] to a [different] source of food.', 'C',
+    'Chủ ngữ là "Each" (số ít). Sửa thành "has adapted".');
+  W('s3t', 3, 2, 'Chủ ngữ bị ngăn cách',
+    '[The quality] of the paintings [created] [during] this period [vary] greatly.', 'D',
+    'Chủ ngữ thật là "The quality" (số ít), không phải "paintings". Sửa thành "varies".');
+  W('s3u', 3, 3, 'Hiện tại hoàn thành với Since',
+    'Since the [early] 1900s, the average height [of] people in [many] countries [increased] considerably.', 'D',
+    '"Since the early 1900s" chỉ khoảng thời gian kéo dài đến hiện tại. Sửa thành "has increased".');
+  W('s3v', 3, 1, 'There is / There are',
+    'There [is] [many] different kinds [of] bacteria [living] in the human body.', 'A',
+    'Danh từ theo sau là "many different kinds" (số nhiều). Sửa thành "are".');
+  W('s3w', 3, 3, 'Together with',
+    'The captain, [together with] all [of the] sailors [on] the ship, [were] rescued before the storm arrived.', 'D',
+    'Cụm "together with ..." không làm thay đổi số của chủ ngữ; chủ ngữ thật là "The captain" (số ít). Sửa thành "was".');
+
+  /* Trạm 4 */
+  S('s4k', 4, 1, 'Trạng từ bổ nghĩa động từ',
+    'Vitamin D helps the body absorb calcium _____.',
+    ['efficient', 'efficiency', 'more efficient', 'efficiently'], 'D',
+    'Bổ nghĩa cho động từ "absorb" cần trạng từ: "efficiently".');
+  S('s4l', 4, 1, 'Danh từ sau mạo từ',
+    'The _____ of the Panama Canal by the United States took about ten years.',
+    ['constructive', 'construct', 'construction', 'constructively'], 'C',
+    'Sau "The" và trước "of" cần danh từ: "construction" (việc xây dựng).');
+  S('s4m', 4, 2, 'Trạng từ bổ nghĩa tính từ',
+    'Many of the roads built by the ancient Romans were _____ straight.',
+    ['surprisingly', 'surprise', 'surprising', 'surprised'], 'A',
+    'Bổ nghĩa cho tính từ "straight" cần trạng từ: "surprisingly straight".');
+  S('s4n', 4, 3, 'Tính từ sau to be',
+    'Because it is so _____, gold can be hammered into extremely thin sheets.',
+    ['softness', 'soft', 'softly', 'soften'], 'B',
+    'Sau "is so" cần tính từ mô tả chủ ngữ "it" (vàng): "soft".');
+  W('s4o', 4, 1, 'Danh từ / Tính từ',
+    'Honeybees play an [importance] role [in] the [production] of many [crops].', 'A',
+    'Đứng trước danh từ "role" cần tính từ. Sửa thành "important".');
+  W('s4p', 4, 2, 'Trạng từ bổ nghĩa động từ',
+    'Sound travels more [quick] [through] water [than] through [air].', 'A',
+    'Bổ nghĩa cho động từ "travels" cần trạng từ. Sửa thành "more quickly".');
+  W('s4q', 4, 2, 'Trạng từ bổ nghĩa tính từ',
+    'The [invention] of the printing press [made] books [wide] available [to] ordinary readers.', 'C',
+    'Bổ nghĩa cho tính từ "available" cần trạng từ. Sửa thành "widely available".');
+  W('s4r', 4, 1, 'Động từ / Danh từ',
+    '[Before] the experiment, the chemists [carefully] recorded the [exact] [weigh] of each substance.', 'D',
+    'Sau tính từ "exact" và trước "of" cần danh từ. Sửa thành "weight".');
+  W('s4s', 4, 2, 'Động từ / Danh từ',
+    'The Vikings were [skilled] sailors who [reached] North America [long] before the [arrive] of Columbus.', 'D',
+    'Sau "the" và trước "of" cần danh từ. Sửa thành "arrival".');
+  W('s4t', 4, 2, 'Danh từ / Tính từ',
+    'Georgia O\'Keeffe is [best known] for her [large] paintings of flowers and her [beauty] scenes [of] the New Mexico desert.', 'C',
+    'Đứng trước danh từ "scenes" cần tính từ. Sửa thành "beautiful".');
+  W('s4u', 4, 3, 'Trạng từ bổ nghĩa động từ',
+    'Even a [relatively] small change in temperature can [serious] [affect] the [growth] of coral.', 'B',
+    'Bổ nghĩa cho động từ "affect" cần trạng từ. Sửa thành "seriously".');
+  W('s4v', 4, 3, 'Danh từ / Tính từ',
+    'The [development] of a new vaccine is [usually] a [length] and [costly] process.', 'C',
+    'Bổ nghĩa cho "process" và song song với "costly" phải là tính từ. Sửa thành "lengthy".');
+
+  /* Trạm 5 */
+  S('s5k', 5, 1, 'Much / Many',
+    '_____ salt in the ocean comes from rocks on land.',
+    ['Many', 'A few', 'Much of the', 'Several of'], 'C',
+    '"Salt" là danh từ không đếm được, nên dùng "Much of the". "Many, a few, several" chỉ đi với danh từ đếm được số nhiều.');
+  S('s5l', 5, 2, 'Tính từ sở hữu',
+    'Mercury and Venus are the only planets in the solar system that have no moons of _____ own.',
+    ['their', 'its', 'theirs', 'them'], 'A',
+    'Trước "own" cần tính từ sở hữu khớp với "planets" (số nhiều): "their own".');
+  S('s5m', 5, 1, 'Mạo từ với so sánh nhất',
+    'Mount Everest is _____ highest mountain above sea level.',
+    ['a', 'the', 'an', 'one'], 'B',
+    'So sánh nhất "highest" đi với mạo từ xác định: "the highest mountain".');
+  S('s5n', 5, 3, 'A few / A little',
+    'Only _____ of the original paintings survived the fire.',
+    ['a little', 'much', 'little', 'a few'], 'D',
+    '"Paintings" là danh từ đếm được số nhiều, nên dùng "a few". "A little, little, much" đi với danh từ không đếm được.');
+  W('s5o', 5, 1, 'Danh từ số nhiều',
+    'There are [hundreds] of [different] [language] [spoken] in Papua New Guinea.', 'C',
+    'Sau "hundreds of", danh từ đếm được phải ở số nhiều. Sửa thành "languages".');
+  W('s5p', 5, 2, 'Fewer / Less',
+    '[Fewer] rain [falls] in the Atacama Desert [than] in almost any [other place] on Earth.', 'A',
+    '"Rain" là danh từ không đếm được, không đi với "fewer". Sửa thành "Less".');
+  W('s5q', 5, 2, 'Thừa mạo từ',
+    'The scientists published [their] [findings] after [a ten years] of [careful] study.', 'C',
+    '"Ten years" là số nhiều nên không dùng "a". Sửa thành "ten years".');
+  W('s5r', 5, 1, 'Danh từ không đếm được',
+    'The researcher collected [a great deal of] [informations] [about] the [feeding] habits of wolves.', 'B',
+    '"Information" là danh từ không đếm được, không thêm "-s". Sửa thành "information".');
+  W('s5s', 5, 1, 'A / An',
+    'Abraham Lincoln worked [as] [an] lawyer [in] Illinois [before] he became president.', 'B',
+    '"Lawyer" bắt đầu bằng phụ âm. Sửa "an" thành "a".');
+  W('s5t', 5, 2, 'Đại từ chủ ngữ / tân ngữ',
+    'Mozart began composing [music] [when] [him] was only five [years] old.', 'C',
+    'Trước động từ "was" cần đại từ chủ ngữ. Sửa "him" thành "he".');
+  W('s5u', 5, 1, 'Danh từ số nhiều',
+    'Sharks have been [swimming] [in] the oceans for [millions of] [year].', 'D',
+    'Sau "millions of" danh từ đếm được phải ở số nhiều. Sửa thành "years".');
+  W('s5v', 5, 3, 'Danh từ tập hợp young',
+    'Unlike [most] reptiles, crocodiles take [good] care of [their] [youngs].', 'D',
+    '"Young" với nghĩa "con non" đã mang nghĩa số nhiều và không thêm "-s". Sửa thành "young".');
+
+  /* Trạm 6 */
+  S('s6k', 6, 1, 'So sánh hơn',
+    'Light travels _____ sound.',
+    ['faster than', 'more fast than', 'fastest than', 'as fast than'], 'A',
+    'Trạng từ ngắn "fast" so sánh hơn là "faster than". Không dùng "more fast" và không ghép "as" với "than".');
+  S('s6l', 6, 1, 'Song song với động từ quá khứ',
+    'The early settlers raised cattle, grew corn, and _____ wild turkeys.',
+    ['hunting', 'to hunt', 'hunted', 'hunts'], 'C',
+    'Ba động từ nối bằng "and" phải cùng dạng quá khứ: raised, grew, and hunted.');
+  S('s6m', 6, 2, 'Both ... and',
+    'Bats are useful both for controlling insects _____ for pollinating plants.',
+    ['or', 'and', 'but also', 'as well'], 'B',
+    'Cặp liên từ cố định là "both ... and". "But also" chỉ đi với "not only".');
+  S('s6n', 6, 2, 'So sánh giữa hai đối tượng',
+    'Of the Missouri and the Mississippi, the Missouri is _____ river.',
+    ['longest', 'more longer', 'the longest', 'the longer'], 'D',
+    'Khi chỉ có hai đối tượng dùng "the + so sánh hơn": "the longer river". So sánh nhất dùng cho ba đối tượng trở lên.');
+  S('s6o', 6, 3, 'That thay cho danh từ',
+    'The population of California is larger than _____ of any other state.',
+    ['that', 'those', 'it', 'this'], 'A',
+    '"That" thay cho danh từ số ít "the population" để so sánh đúng hai dân số với nhau. "Those" chỉ thay cho danh từ số nhiều.');
+  S('s6p', 6, 3, 'So sánh kép',
+    'The more slowly magma cools, _____ the crystals in the rock become.',
+    ['larger', 'the large', 'the larger', 'more large'], 'C',
+    'Cấu trúc "The + so sánh hơn ..., the + so sánh hơn ...": vế sau cần "the larger".');
+  W('s6q', 6, 1, 'So sánh nhất',
+    'This [is] the [most oldest] wooden bridge [still] [used] in the state.', 'B',
+    'Tính từ ngắn đã thêm "-est" thì không dùng "most". Sửa thành "oldest".');
+  W('s6r', 6, 1, 'Cấu trúc song song',
+    'Volunteers at the zoo [feed] the animals, clean [their] cages, and [answering] [visitors\'] questions.', 'C',
+    'Ba động từ nối bằng "and" phải cùng dạng: feed, clean, and answer. Sửa thành "answer".');
+  W('s6s', 6, 2, 'Not only ... but also',
+    'Benjamin Franklin was [not only] a writer [and] also a scientist [who] studied [electricity].', 'B',
+    'Cặp liên từ cố định là "not only ... but also". Sửa "and" thành "but".');
+  W('s6t', 6, 3, 'That / Those trong so sánh',
+    'The climate [of] the coast is [much] [milder] than [those] of the interior.', 'D',
+    'Đại từ thay cho "the climate" (số ít) phải là "that". Sửa thành "that of the interior".');
+  W('s6u', 6, 2, 'As ... as',
+    'Iron is [not] as [heavier] as lead, [but] it is far [stronger].', 'B',
+    'Giữa "as ... as" dùng tính từ nguyên dạng. Sửa thành "heavy".');
+  W('s6v', 6, 2, 'Song song với to-infinitive',
+    'The students were asked to [read] the article [carefully], [summarize] its main points, and [writing] a short response.', 'D',
+    'Các động từ sau "to" phải cùng dạng nguyên mẫu: read, summarize, and write. Sửa thành "write".');
+  W('s6w', 6, 3, 'Like / Alike',
+    '[Alike] the violin, the cello [has] four strings [and] is played [with] a bow.', 'A',
+    '"Alike" không đứng trước danh từ. Sửa thành giới từ "Like".');
+
+  /* Trạm 7 */
+  S('s7k', 7, 2, 'Đảo ngữ với Not only',
+    'Not only _____ honey, but they also pollinate crops.',
+    ['bees produce', 'do bees produce', 'bees do produce', 'produce bees'], 'B',
+    '"Not only" đứng đầu câu thì đảo trợ động từ lên trước chủ ngữ: "do bees produce".');
+  S('s7l', 7, 2, 'Đảo ngữ với cụm chỉ nơi chốn',
+    'On the top of the hill _____ an old stone lighthouse.',
+    ['stands', 'it stands', 'standing', 'stand'], 'A',
+    'Cụm chỉ nơi chốn đứng đầu câu thì động từ đứng trước chủ ngữ. Chủ ngữ "an old stone lighthouse" là số ít nên dùng "stands".');
+  S('s7m', 7, 3, 'Đảo ngữ câu điều kiện loại 3',
+    '_____ more rain in the spring, the harvest would have been better.',
+    ['If there had', 'There had been', 'Had there been', 'Were there be'], 'C',
+    'Câu điều kiện loại 3 bỏ "if" thì đảo "had" lên đầu: "Had there been" (= If there had been).');
+  S('s7n', 7, 3, 'Đảo ngữ với Under no circumstances',
+    'Under no circumstances _____ the ancient manuscripts without gloves.',
+    ['visitors should touch', 'visitors touching', 'touch visitors should', 'should visitors touch'], 'D',
+    'Cụm phủ định "Under no circumstances" đứng đầu câu thì đảo trợ động từ: "should visitors touch".');
+  S('s7o', 7, 2, 'Đảo ngữ với Only recently',
+    'Only recently _____ the importance of sleep for memory.',
+    ['have scientists recognized', 'scientists have recognized', 'scientists recognizing', 'recognized have scientists'], 'A',
+    '"Only + trạng từ thời gian" đứng đầu câu thì đảo trợ động từ: "have scientists recognized".');
+  S('s7p', 7, 3, 'Đảo ngữ với Little',
+    'Little _____ that their discovery would change the practice of medicine.',
+    ['the scientists knew', 'the scientists did know', 'did the scientists know', 'did the scientists knew'], 'C',
+    '"Little" mang nghĩa phủ định đứng đầu câu thì đảo trợ động từ, động từ chính ở nguyên mẫu: "did the scientists know".');
+  S('s7q', 7, 3, 'Đảo ngữ với Such',
+    'Such _____ of the explosion that windows broke several miles away.',
+    ['the force was', 'was the force', 'the force', 'did the force'], 'B',
+    '"Such" đứng đầu câu với nghĩa "đến mức" thì đảo "to be" lên trước chủ ngữ: "Such was the force ... that".');
+  W('s7r', 7, 1, 'Thừa từ',
+    'The explorers [advanced forward] slowly [through] the [thick] [jungle].', 'A',
+    '"Advance" đã có nghĩa là tiến lên, thêm "forward" là thừa. Sửa thành "advanced".');
+  W('s7s', 7, 1, 'Thừa từ nối',
+    'Since the soil [was] poor, [therefore] many farmers [moved] [farther] west.', 'B',
+    '"Since" đã chỉ quan hệ nguyên nhân – kết quả, thêm "therefore" là thừa. Bỏ "therefore".');
+  W('s7t', 7, 2, 'Động từ sau trợ động từ đảo',
+    'The valley is [so] dry that only rarely [do] [any] flowers [blooming] there.', 'D',
+    'Sau trợ động từ đảo "do", động từ chính ở nguyên mẫu. Sửa thành "bloom".');
+  W('s7u', 7, 3, 'No sooner ... than',
+    'No sooner [had] the rain [stopped] [when] the farmers [returned] to the fields.', 'C',
+    'Cặp cố định là "No sooner ... than". Sửa "when" thành "than".');
+  W('s7v', 7, 3, 'Đảo ngữ với Not until',
+    'Not until the nineteenth century [doctors understood] [that] germs [could cause] [disease].', 'A',
+    '"Not until + mốc thời gian" đứng đầu câu thì phải đảo trợ động từ. Sửa thành "did doctors understand".');
+
+  /* Trạm 8 */
+  S('s8i', 8, 1, 'Bị động quá khứ',
+    'The telephone _____ by Alexander Graham Bell in 1876.',
+    ['patented', 'was patented', 'was patenting', 'has patented'], 'B',
+    'Điện thoại "được cấp bằng sáng chế" (bị động) vào năm 1876, nên dùng "was patented".');
+  S('s8j', 8, 1, 'Hope + to V',
+    'Researchers hope _____ a cure for the disease within ten years.',
+    ['finding', 'find', 'to find', 'found'], 'C',
+    'Sau "hope" dùng to-infinitive: "hope to find".');
+  S('s8k', 8, 1, 'Avoid + V-ing',
+    'Doctors advise patients to avoid _____ too much salt.',
+    ['to eat', 'eat', 'eaten', 'eating'], 'D',
+    'Sau "avoid" dùng V-ing: "avoid eating".');
+  S('s8l', 8, 2, 'Bị động với động từ khuyết thiếu',
+    'Ancient manuscripts must _____ in a cool, dry place.',
+    ['be kept', 'keeping', 'be keeping', 'to keep'], 'A',
+    'Bản thảo "được giữ" (bị động), sau "must" dùng "be + V3": "must be kept".');
+  S('s8m', 8, 3, 'Giới từ + being + V3',
+    'Many of the world\'s languages are in danger of _____ within the next century.',
+    ['lost', 'being lost', 'be lost', 'to be lost'], 'B',
+    'Sau giới từ "of" cần V-ing, và ngôn ngữ "bị mất" là bị động: "being lost".');
+  S('s8n', 8, 3, 'To have been + V3',
+    'The ancient city is believed _____ by an earthquake.',
+    ['destroying', 'that it was destroyed', 'to have been destroyed', 'having destroyed'], 'C',
+    'Cấu trúc "be believed + to V". Việc bị phá huỷ đã xảy ra trước đó và là bị động: "to have been destroyed".');
+  W('s8o', 8, 1, 'Bị động: be + V3',
+    '[Today], coffee is [grow] in many [tropical] countries [around] the world.', 'B',
+    'Cà phê "được trồng" (bị động) nên cần "be + V3". Sửa thành "grown".');
+  W('s8p', 8, 1, 'Plan + to V',
+    'The city council [plans] [building] a new [library] [near] the park.', 'B',
+    'Sau động từ "plan" dùng to-infinitive. Sửa thành "to build".');
+  W('s8q', 8, 2, 'After + V-ing',
+    'After [finish] the experiment, the students [cleaned] the [equipment] and [wrote] a report.', 'A',
+    'Sau giới từ "After" dùng V-ing. Sửa thành "finishing".');
+  W('s8r', 8, 2, 'Let + V nguyên mẫu',
+    'The guide let the visitors [to touch] [some of] the [ancient] tools [in] the museum.', 'A',
+    '"Let somebody do something": sau "let" dùng động từ nguyên mẫu không "to". Sửa thành "touch".');
+  W('s8s', 8, 2, 'Bị động hiện tại',
+    'The pyramids of Giza [were] built [more than] 4,000 years ago and [are] still [visit] by millions of tourists.', 'D',
+    'Kim tự tháp "được thăm" (bị động) nên cần "be + V3". Sửa thành "visited".');
+  W('s8t', 8, 3, 'Giới từ + V-ing',
+    'The old theater must [be] [repaired] before it can be [used] for [perform] plays.', 'D',
+    'Sau giới từ "for" dùng V-ing. Sửa thành "performing".');
+  W('s8u', 8, 3, 'Chủ động / Bị động',
+    'An earthquake [that] [struck] San Francisco in 1906 [was destroyed] thousands of [buildings].', 'C',
+    'Trận động đất tự gây ra sự phá huỷ và có tân ngữ "thousands of buildings", nên phải dùng chủ động. Sửa thành "destroyed".');
+  W('s8v', 8, 2, 'To V chỉ mục đích',
+    'Farmers [in] dry regions [often] use canals [for bring] [water] to their fields.', 'C',
+    'Chỉ mục đích dùng to-infinitive. Sửa "for bring" thành "to bring".');
+
+  /* Trạm 9 */
+  S('s9i', 9, 1, 'Cụm phân từ V3 đầu câu',
+    '_____ by the loud noise, the birds flew away.',
+    ['Frightening', 'Frightened', 'They were frightened', 'Frighten'], 'B',
+    'Đàn chim "bị làm cho sợ" (bị động), nên dùng "Frightened". "They were frightened" tạo hai mệnh đề mà không có liên từ.');
+  S('s9j', 9, 1, 'Mệnh đề danh từ với when',
+    'Historians are not certain _____ the first people arrived in Australia.',
+    ['when', 'what', 'which', 'that when'], 'A',
+    'Mệnh đề phía sau đã đủ thành phần và cần từ nối chỉ thời gian: "when". "What" và "which" không hợp vì mệnh đề không thiếu danh từ.');
+  S('s9k', 9, 2, 'What làm chủ ngữ',
+    '_____ surprised the researchers was the speed of the reaction.',
+    ['That', 'It', 'Which', 'What'], 'D',
+    'Mệnh đề danh từ làm chủ ngữ của "was" và đang thiếu chủ ngữ cho "surprised", nên dùng "What" (điều mà). "That" chỉ dùng khi mệnh đề đã đủ thành phần.');
+  S('s9l', 9, 3, 'Having + V3',
+    '_____ at high altitudes for generations, the people of the Andes are well adapted to thin air.',
+    ['They have lived', 'Lived', 'Having lived', 'To have living'], 'C',
+    'Hành động kéo dài từ trước và mang nghĩa chủ động, nên dùng phân từ hoàn thành "Having lived". "They have lived" tạo hai mệnh đề không có liên từ.');
+  S('s9m', 9, 2, 'Whether',
+    'Many people wonder _____ life exists on other planets.',
+    ['whether', 'that whether', 'does', 'whether does'], 'A',
+    'Câu hỏi gián tiếp dạng "có hay không" dùng "whether". Không đảo trợ động từ "does" trong mệnh đề danh từ.');
+  S('s9n', 9, 3, 'Mệnh đề danh từ làm chủ ngữ',
+    '_____ the Maya abandoned many of their cities is still debated by scholars.',
+    ['Why did', 'Because', 'It is why', 'Why'], 'D',
+    'Cả mệnh đề danh từ "Why the Maya abandoned..." làm chủ ngữ của "is", giữ trật tự câu khẳng định nên không có "did".');
+  S('s9o', 9, 2, 'The fact that',
+    'The fact _____ water expands when it freezes explains why pipes burst in winter.',
+    ['which', 'what', 'of', 'that'], 'D',
+    'Sau "The fact" dùng "that" + mệnh đề đầy đủ để giải thích nội dung. "Which" không dùng được vì mệnh đề không thiếu thành phần nào.');
+  W('s9p', 9, 1, '-ed / -ing',
+    'The results of the study [were] [surprised] [to] many [experts].', 'B',
+    'Kết quả là thứ gây ra sự ngạc nhiên nên dùng "-ing". Sửa thành "surprising".');
+  W('s9q', 9, 1, 'Phân từ bị động đầu câu',
+    '[Knowing] as the Red Planet, Mars [gets] [its] color [from] iron-rich dust.', 'A',
+    'Sao Hoả "được biết đến" (bị động) nên dùng V3. Sửa thành "Known".');
+  W('s9r', 9, 2, 'Câu hỏi gián tiếp',
+    'Biologists are trying [to learn] how [do sea turtles] find [their way] [to] the beaches where they were born.', 'B',
+    'Câu hỏi gián tiếp giữ trật tự câu khẳng định, không có trợ động từ "do". Sửa thành "sea turtles".');
+  W('s9s', 9, 2, 'Phân từ bị động đầu câu',
+    '[Completing] in 1889, the Eiffel Tower was [originally] [intended] to stand [for] only twenty years.', 'A',
+    'Tháp Eiffel "được hoàn thành" (bị động) nên dùng V3. Sửa thành "Completed".');
+  W('s9t', 9, 3, 'Phân từ bị động sau danh từ',
+    'While [digging] a well, farmers [in] China [discovered] an army of clay soldiers [burying] near the tomb of an emperor.', 'D',
+    'Các tượng lính "được chôn" (bị động) nên dùng V3. Sửa thành "buried".');
+  W('s9u', 9, 2, 'What / Why',
+    'Ancient sailors [knew] that the tides [rose] and fell [each] day, but they could not explain [what] this happened.', 'D',
+    '"This happened" đã đủ chủ ngữ và động từ nên không dùng "what". Sửa thành "why" hoặc "how".');
+  W('s9v', 9, 3, 'Having been + V3',
+    'The manuscript was [difficult] to read, [having] [been] [write] in an old form of Latin.', 'D',
+    'Phân từ hoàn thành bị động có dạng "having been + V3". Sửa thành "written".');
+
   const stations = [
     { type: 'info', title: 'Làm quen đề ITP', sub: '3 phần thi · 115 phút' },
     { type: 'lesson', title: 'Chủ ngữ & động từ', sub: 'Mệnh đề, liên từ', tips: [

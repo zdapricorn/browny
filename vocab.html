@@ -19,8 +19,8 @@
 /* Browny system. Flashcards look like index cards: paper face, serif headword, honey edge. */
 :root {
   --bg: #FBF7F4; --surface: #FFFFFF; --surface-2: #F3ECE6; --line: #E8DDD4; --paper: #FFFDF8;
-  --fg: #3B2A21; --fg-soft: #87736A; --brown: #7B4B2E; --brown-deep: #5A3420;
-  --honey: #F2B654; --honey-soft: #FDF0D5; --mint: #4FB98F; --mint-soft: #E2F5EC; --coral: #E9705E; --coral-soft: #FCE8E4;
+  --fg: #3B2A21; --fg-soft: #6F5C52; --brown: #7B4B2E; --brown-deep: #5A3420;
+  --honey: #F2B654; --honey-soft: #FDF0D5; --mint: #4FB98F; --mint-soft: #E2F5EC; --coral: #E9705E; --coral-soft: #FCE8E4; --mint-ink: #1F7F5B; --coral-ink: #B8412F;
   --sky: #3E7CC0; --sky-soft: #DCEBFA;
   --bear: #8A5636; --bear-light: #C08A63; --muzzle: #E9C9A8; --blush: #F49A8E;
   --font-display: "Baloo 2", "Nunito", ui-rounded, system-ui, sans-serif;
@@ -32,14 +32,14 @@
   :root:not([data-theme="light"]) {
     --bg: #1E1814; --surface: #2A221D; --surface-2: #352B25; --line: #46392F; --paper: #2F2620;
     --fg: #F5EAE2; --fg-soft: #B5A398; --brown: #D9A07A; --brown-deep: #F0C3A2;
-    --honey-soft: #4A3A1E; --mint: #5FCB9F; --mint-soft: #1F3A2F; --coral: #F08472; --coral-soft: #452722;
+    --honey-soft: #4A3A1E; --mint: #5FCB9F; --mint-soft: #1F3A2F; --coral: #F08472; --coral-soft: #452722; --mint-ink: #7FDDB5; --coral-ink: #F6A698;
     --sky: #8DBDF0; --sky-soft: #1E2F42; color-scheme: dark;
   }
 }
 :root[data-theme="dark"] {
   --bg: #1E1814; --surface: #2A221D; --surface-2: #352B25; --line: #46392F; --paper: #2F2620;
   --fg: #F5EAE2; --fg-soft: #B5A398; --brown: #D9A07A; --brown-deep: #F0C3A2;
-  --honey-soft: #4A3A1E; --mint: #5FCB9F; --mint-soft: #1F3A2F; --coral: #F08472; --coral-soft: #452722;
+  --honey-soft: #4A3A1E; --mint: #5FCB9F; --mint-soft: #1F3A2F; --coral: #F08472; --coral-soft: #452722; --mint-ink: #7FDDB5; --coral-ink: #F6A698;
   --sky: #8DBDF0; --sky-soft: #1E2F42; color-scheme: dark;
 }
 * { box-sizing: border-box; }
@@ -131,9 +131,9 @@ h1, h2, h3 { font-family: var(--font-display); font-weight: 600; margin: 0; text
 .rate { display: grid; grid-template-columns: repeat(3, 1fr); gap: 8px; }
 .rate button { display: flex; flex-direction: column; align-items: center; gap: 2px; padding: 12px 6px; border-radius: 16px; font-weight: 800; font-size: 14.5px; border: 2px solid transparent; box-shadow: 0 4px 0 rgba(0,0,0,.12); }
 .rate button small { font-weight: 700; font-size: 11.5px; opacity: .8; }
-.rate .r0 { background: var(--coral-soft); color: var(--coral); border-color: var(--coral); }
+.rate .r0 { background: var(--coral-soft); color:var(--coral-ink); border-color: var(--coral); }
 .rate .r1 { background: var(--honey-soft); color: var(--brown); border-color: var(--honey); }
-.rate .r2 { background: var(--mint-soft); color: var(--mint); border-color: var(--mint); }
+.rate .r2 { background: var(--mint-soft); color:var(--mint-ink); border-color: var(--mint); }
 .rate button:active { transform: translateY(3px); box-shadow: none; }
 .mini-bear { display: flex; align-items: center; gap: 10px; }
 .mini-bear svg { width: 54px; height: 60px; flex: none; }
@@ -148,9 +148,9 @@ h1, h2, h3 { font-family: var(--font-display); font-weight: 600; margin: 0; text
 .opt { display: flex; gap: 10px; align-items: center; text-align: left; padding: 12px 14px; border-radius: 14px; border: 2px solid var(--line); background: var(--surface); font-weight: 700; box-shadow: 0 3px 0 var(--line); }
 .opt .k { width: 26px; height: 26px; border-radius: 8px; display: grid; place-items: center; border: 2px solid var(--line); font-family: var(--font-display); font-size: 13px; color: var(--fg-soft); flex: none; }
 .opt.right { border-color: var(--mint); background: var(--mint-soft); animation: pop .4s cubic-bezier(.3,1.8,.5,1); }
-.opt.right .k { background: var(--mint); border-color: var(--mint); color: #fff; }
+.opt.right .k { background: var(--mint-ink); border-color: var(--mint-ink); color: var(--surface); }
 .opt.wrong { border-color: var(--coral); background: var(--coral-soft); animation: shake .4s; }
-.opt.wrong .k { background: var(--coral); border-color: var(--coral); color: #fff; }
+.opt.wrong .k { background: var(--coral-ink); border-color: var(--coral-ink); color: var(--surface); }
 .opt[disabled] { cursor: default; }
 @keyframes pop { 40% { transform: scale(1.04); } }
 @keyframes shake { 20%, 60% { transform: translateX(-6px); } 40%, 80% { transform: translateX(6px); } }
@@ -209,6 +209,7 @@ h1, h2, h3 { font-family: var(--font-display); font-weight: 600; margin: 0; text
 <body>
 <div id="app"></div>
 <div class="toast" id="toast"></div>
+<script src="core.js"></script>
 <script src="sound.js"></script>
 <script src="rewards.js"></script>
 <script src="vocab-data.js" charset="utf-8"></script>
@@ -216,23 +217,21 @@ h1, h2, h3 { font-family: var(--font-display); font-weight: 600; margin: 0; text
 (() => {
   const { DECKS } = window.BROWNY_VOCAB;
   const L = 'ABCD';
-  const NEW_PER_DAY = 10;
+  const NEW_PER_DAY = Browny.NEW_PER_DAY;
   // Days until the next review for each box (0 = learn again today).
   const INTERVAL = [0, 1, 3, 7, 14, 30];
-  const DAY = 86400000;
 
   /* ---------- Storage ---------- */
   const KEY = 'browny-vocab-v1';
-  let S = { cards: {}, day: '', newToday: 0, reviewed: 0 };
-  try { const raw = localStorage.getItem(KEY); if (raw) S = { ...S, ...JSON.parse(raw) }; } catch (e) {}
-  const save = () => { try { localStorage.setItem(KEY, JSON.stringify(S)); } catch (e) {} };
-  const today = new Date().toISOString().slice(0, 10);
-  if (S.day !== today) { S.day = today; S.newToday = 0; S.reviewed = 0; save(); }
+  const S = Browny.load(KEY, { cards: {}, day: '', newToday: 0, reviewed: 0 });
+  const save = () => Browny.store(KEY, S);
+  // The day changes at local midnight, also when the app was left open overnight.
+  const rollDay = () => { if (S.day === Browny.day()) return false; S.day = Browny.day(); S.newToday = 0; S.reviewed = 0; save(); return true; };
+  rollDay();
 
   // Words saved while reading (Reading page, same site) become an extra deck.
   function myDeck() {
-    let saved = [];
-    try { saved = (JSON.parse(localStorage.getItem('browny-reading-v1') || '{}').vocab) || []; } catch (e) {}
+    const saved = Browny.load('browny-reading-v1', { vocab: [] }).vocab;
     return { id: 'mine', name: 'Từ của tôi', color: '#C08A63', mine: true,
       cards: saved.map(v => ({ id: `mine:${v.word}`, deck: 'mine', word: v.word, pos: '', vi: v.meaning || '', syn: '', ex: '', from: v.from })) };
   }
@@ -240,7 +239,7 @@ h1, h2, h3 { font-family: var(--font-display); font-weight: 600; margin: 0; text
   const allCards = () => allDecks().flatMap(d => d.cards);
   const deckOf = id => allDecks().find(d => d.id === id);
   const st = c => S.cards[c.id];
-  const isDue = c => st(c) && st(c).due <= Date.now();
+  const isDue = c => st(c) && st(c).due < Browny.dayStart(1);
   const mastered = c => st(c) && st(c).box >= 4;
   const learning = c => st(c) && st(c).box < 4;
 
@@ -272,7 +271,7 @@ h1, h2, h3 { font-family: var(--font-display); font-weight: 600; margin: 0; text
         <ellipse cx="58" cy="124" rx="10" ry="6" fill="var(--blush)" opacity=".55"/><ellipse cx="142" cy="124" rx="10" ry="6" fill="var(--blush)" opacity=".55"/>
         <g class="eyes-open"><ellipse cx="74" cy="102" rx="7.5" ry="9" fill="#2B1A12"/><circle cx="76.5" cy="99" r="2.6" fill="#fff"/><ellipse cx="126" cy="102" rx="7.5" ry="9" fill="#2B1A12"/><circle cx="128.5" cy="99" r="2.6" fill="#fff"/></g>
         <g class="eyes-happy" fill="none" stroke="#2B1A12" stroke-width="4.5" stroke-linecap="round"><path d="M65 104 Q74 92 83 104"/><path d="M117 104 Q126 92 135 104"/></g>
-        <g class="eyes-sad" fill="none" stroke="#2B1A12" stroke-width="4" stroke-linecap="round"><path d="M65 100 Q74 108 83 100"/><path d="M117 100 Q126 108 135 100"/><path d="M62 86 L80 90"/><path d="M138 86 L120 90"/></g>
+        <g class="eyes-sad" fill="none" stroke="#2B1A12" stroke-width="4" stroke-linecap="round"><path d="M65 100 Q74 108 83 100"/><path d="M117 100 Q126 108 135 100"/><path d="M61 91 L80 84"/><path d="M139 91 L120 84"/></g>
         <ellipse cx="100" cy="123" rx="10" ry="7" fill="#2B1A12"/><path d="M90 135 Q100 143 110 135" fill="none" stroke="#2B1A12" stroke-width="3.5" stroke-linecap="round"/>
         <g transform="translate(132 150) rotate(12)"><rect x="0" y="0" width="44" height="30" rx="5" fill="#FFFDF8" stroke="#E8DDD4" stroke-width="2"/><rect x="0" y="0" width="44" height="6" rx="3" fill="#F2B654"/><path d="M8 15 H36 M8 22 H28" stroke="#C9BBA9" stroke-width="2.5" stroke-linecap="round"/></g>
         <ellipse cx="146" cy="176" rx="13" ry="11" fill="var(--bear)"/>
@@ -283,14 +282,17 @@ h1, h2, h3 { font-family: var(--font-display); font-weight: 600; margin: 0; text
     speak: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 9h4l5-4v14l-5-4H4z"/><path d="M16.5 8.5a5 5 0 0 1 0 7M19 6a8.5 8.5 0 0 1 0 12"/></svg>',
   };
 
+  let run = null;
+
   /* ---------- Home ---------- */
   function dueCards() { return allCards().filter(isDue); }
   function newCards() { return allCards().filter(c => !st(c) && c.deck !== 'mine').concat(myDeck().cards.filter(c => !st(c))); }
   function renderHome() {
+    rollDay(); run = null;
     const due = dueCards().length, newLeft = Math.max(0, Math.min(NEW_PER_DAY - S.newToday, newCards().length));
     const totalMastered = allCards().filter(mastered).length;
     app.innerHTML = `<div class="screen home">
-      <div class="top"><a class="back" href="index.html">${ICON.back}Browny</a><h1>Từ vựng</h1></div>
+      <div class="top"><a class="back" href="index.html">${ICON.back}Browny</a><h1>Từ vựng</h1><span data-sound></span></div>
       <div class="today">${bear(due + newLeft ? 'idle' : 'happy')}<div class="info">
         <div class="label">Hôm nay</div>
         <div class="nums"><div><b>${due}</b><span>cần ôn</span></div><div><b>${newLeft}</b><span>từ mới</span></div><div><b>${totalMastered}</b><span>đã thuộc</span></div></div>
@@ -302,24 +304,29 @@ h1, h2, h3 { font-family: var(--font-display); font-weight: 600; margin: 0; text
           <div><b>${esc(d.name)}</b><span class="soft">${n} từ · ${m} đã thuộc</span></div><span class="pct">${Math.round(m / n * 100)}%</span></div>
           <div class="track"><i class="m" style="width:${m / n * 100}%"></i><i class="l" style="width:${l / n * 100}%"></i></div>
           <div class="deck-actions"><button class="btn ghost small" data-study="${d.id}">Học thẻ</button><button class="btn ghost small" data-quiz="${d.id}" ${d.mine || n < 4 ? 'disabled' : ''}>Trắc nghiệm</button></div></div>`; }).join('')}</div>
-      <p class="soft" style="text-align:center;margin:0">Thẻ bạn bấm "Nhớ rồi" sẽ quay lại sau 1, 3, 7, 14 rồi 30 ngày. Bấm "Chưa nhớ" thì thẻ quay lại ngay trong buổi học. Mỗi ngày có tối đa ${NEW_PER_DAY} từ mới.</p>
+      <p class="soft" style="text-align:center;margin:0">Thẻ bấm "Nhớ rồi" sẽ quay lại sau 3, 7, 14 rồi 30 ngày. Bấm "Hơi nhớ" thì mai gặp lại, "Chưa nhớ" thì thẻ quay lại ngay trong buổi học. Mỗi ngày có tối đa ${NEW_PER_DAY} từ mới.</p>
     </div>`;
     $('#go').onclick = () => {
       const quota = Math.max(0, NEW_PER_DAY - S.newToday);
       startStudy(shuffle(dueCards()).concat(newCards().slice(0, quota)), 'Ôn hôm nay', true);
     };
-    app.querySelectorAll('[data-study]').forEach(b => b.onclick = () => { const d = deckOf(b.dataset.study); startStudy(shuffle(d.cards), d.name, false); });
+    app.querySelectorAll('[data-study]').forEach(b => b.onclick = () => { const d = deckOf(b.dataset.study); const c = shuffle(d.cards); startStudy([...c.filter(isDue), ...c.filter(x => !st(x)), ...c.filter(x => st(x) && !isDue(x))].slice(0, 20), d.name, false); });
     app.querySelectorAll('[data-quiz]').forEach(b => b.onclick = () => startQuiz(deckOf(b.dataset.quiz)));
+    Browny.busy(false);
   }
 
   /* ---------- Study (flashcards) ---------- */
-  let run = null;
+  // "Nhớ rồi": a new card skips to 3 days, a due card moves up one box, an early review keeps its schedule.
+  const nextBox = c => !st(c) ? 2 : isDue(c) ? Math.min(st(c).box + 1, 5) : 0;
   function startStudy(queue, title, daily) {
     if (!queue.length) return toast('Không có thẻ nào để học');
+    Browny.busy(true);
     run = { queue: queue.slice(), title, daily, total: queue.length, done: 0, stats: [0, 0, 0], seen: new Set(), again: [] };
     renderCard(true);
   }
   function renderCard(first) {
+    if (!run) return;
+    run.moving = false;
     const c = run.queue[0];
     if (!c) return renderStudyEnd();
     const d = deckOf(c.deck), pct = run.done / run.total * 100;
@@ -329,7 +336,7 @@ h1, h2, h3 { font-family: var(--font-display); font-weight: 600; margin: 0; text
       <div class="study"><div class="stage"><div class="fc in" id="fc" style="--deck:${d.color}">
         <div class="face front"><button class="speak" id="spk" aria-label="Nghe phát âm">${ICON.speak}</button>
           <div class="word">${esc(c.word)}</div>${c.pos ? `<div class="pos">${esc(c.pos)}</div>` : ''}
-          ${!st(c) ? '<div class="label" style="color:var(--mint)">Từ mới</div>' : ''}
+          ${!st(c) ? '<div class="label" style="color:var(--mint-ink)">Từ mới</div>' : ''}
           <div class="hint">Chạm để lật thẻ</div></div>
         <div class="face back"><button class="speak" id="spk2" aria-label="Nghe phát âm">${ICON.speak}</button>
           <div class="w2">${esc(c.word)} ${c.pos ? `<span class="pos" style="font-size:15px">${esc(c.pos)}</span>` : ''}</div>
@@ -340,7 +347,7 @@ h1, h2, h3 { font-family: var(--font-display); font-weight: 600; margin: 0; text
       <div class="acts"><div class="rate" id="rate" hidden>
         <button class="r0" data-r="0">Chưa nhớ<small>học lại ngay</small></button>
         <button class="r1" data-r="1">Hơi nhớ<small>ngày mai</small></button>
-        <button class="r2" data-r="2">Nhớ rồi<small>${INTERVAL[Math.min((st(c)?.box || 0) + 1, 5)]} ngày nữa</small></button>
+        <button class="r2" data-r="2">Nhớ rồi<small>${!nextBox(c) ? 'giữ lịch cũ' : INTERVAL[nextBox(c)] === 1 ? 'ngày mai' : `${INTERVAL[nextBox(c)]} ngày nữa`}</small></button>
       </div>
       <button class="btn ghost" id="flipBtn">Lật thẻ</button></div></div>
     </div>`;
@@ -353,15 +360,16 @@ h1, h2, h3 { font-family: var(--font-display); font-weight: 600; margin: 0; text
     app.querySelectorAll('#rate button').forEach(b => b.onclick = () => rate(c, +b.dataset.r));
   }
   function rate(c, r) {
-    const now = Date.now(), s = st(c);
-    if (!s && run.daily) S.newToday++;
-    const box = s ? s.box : 0;
+    if (run.moving) return; run.moving = true;
+    rollDay();
+    const s = st(c), up = nextBox(c);
+    if (!s) S.newToday++;
     let next;
-    if (r === 0) next = { box: 0, due: now };
-    else if (r === 1) next = { box: Math.max(1, Math.min(box, 2)), due: now + DAY };
-    else { const nb = Math.min(box + 1, 5); next = { box: nb, due: now + INTERVAL[nb] * DAY }; }
+    if (r === 0) next = { box: 0, due: Date.now() };
+    else if (r === 1) next = { box: Math.max(1, Math.min(s ? s.box : 0, 2)), due: Browny.dayStart(1) };
+    else next = up ? { box: up, due: Browny.dayStart(INTERVAL[up]) } : { box: s.box, due: s.due };
     S.cards[c.id] = { ...next, seen: (s?.seen || 0) + 1 };
-    S.reviewed++; save();
+    S.reviewed++; save(); BrownyRewards.studied();
     if (!run.seen.has(c.id)) { run.stats[r]++; run.seen.add(c.id); }
     const fc = $('#fc');
     fc.classList.remove('in'); fc.classList.add(r === 0 ? 'out-left' : 'out-right');
@@ -372,13 +380,13 @@ h1, h2, h3 { font-family: var(--font-display); font-weight: 600; margin: 0; text
   }
   function renderStudyEnd() {
     // Count a study session once it covered at least 5 cards; "Nhớ rồi" counts as a correct answer.
-    if (run.done >= 5 && !run.rewarded) { run.rewarded = true; BrownyRewards.finish({ kind: 'vocab', correct: run.stats[2], total: run.stats[0] + run.stats[1] + run.stats[2] }); }
+    if (run.done && run.done >= Math.min(5, run.total) && !run.rewarded) { run.rewarded = true; BrownyRewards.finish({ kind: 'vocab', correct: run.stats[2], total: run.stats[0] + run.stats[1] + run.stats[2] }); }
     const [a, b, c] = run.stats, good = c >= a + b;
     app.innerHTML = `<div class="screen result">
       ${bear(good ? 'happy' : 'idle')}
       <h1>${run.queue.length ? 'Tạm nghỉ nhé!' : good ? 'Giỏi quá!' : 'Hoàn thành!'}</h1>
       <div class="soft">${esc(run.title)} · đã xong ${run.done}/${run.total} thẻ</div>
-      <div class="stats3"><div><b style="color:var(--mint)">${c}</b><span>Nhớ rồi</span></div><div><b style="color:var(--brown)">${b}</b><span>Hơi nhớ</span></div><div><b style="color:var(--coral)">${a}</b><span>Chưa nhớ</span></div></div>
+      <div class="stats3"><div><b style="color:var(--mint-ink)">${c}</b><span>Nhớ rồi</span></div><div><b style="color:var(--brown)">${b}</b><span>Hơi nhớ</span></div><div><b style="color:var(--coral-ink)">${a}</b><span>Chưa nhớ</span></div></div>
       ${run.again.length ? `<div class="label" style="align-self:flex-start">Từ cần để ý</div><div class="list-words">${run.again.map(w => `<div class="lw"><b>${esc(w.word)}</b><span>${esc(w.vi)}</span></div>`).join('')}</div>` : ''}
       <button class="btn" id="home">Về trang Từ vựng</button>
     </div>`;
@@ -395,7 +403,7 @@ h1, h2, h3 { font-family: var(--font-display); font-weight: 600; margin: 0; text
       return { c, options, answer: options.indexOf(c.syn) };
     });
     run = { quiz: true, deck, items, i: 0, correct: 0, wrong: [] };
-    renderQuiz();
+    Browny.busy(true); renderQuiz();
   }
   function renderQuiz() {
     const it = run.items[run.i];
@@ -418,7 +426,7 @@ h1, h2, h3 { font-family: var(--font-display); font-weight: 600; margin: 0; text
       opts.forEach(x => x.disabled = true);
       opts[it.answer].classList.add('right');
       BrownyRewards.answer(ok);
-      if (!ok) { opts[k].classList.add('wrong'); run.wrong.push(it.c); $('.mini-bear .bear').setAttribute('data-mood', 'sad'); }
+      if (!ok) { opts[k].classList.add('wrong'); run.wrong.push(it.c); S.cards[it.c.id] = { box: 0, due: Date.now(), seen: st(it.c)?.seen || 0 }; save(); $('.mini-bear .bear').setAttribute('data-mood', 'sad'); }
       else { run.correct++; confetti(opts[k]); $('.mini-bear .bear').setAttribute('data-mood', 'happy'); }
       $('.mini-bear .say').textContent = ok ? 'Chuẩn luôn!' : 'Không sao, nhớ từ này nhé.';
       $('#fb').innerHTML = `<div class="fb ${ok ? 'ok' : 'no'}"><b>${esc(it.c.word)}</b> = ${esc(it.c.vi)} ≈ <b>${esc(it.c.syn)}</b></div>`;
@@ -443,7 +451,10 @@ h1, h2, h3 { font-family: var(--font-display); font-weight: 600; margin: 0; text
     const sw = $('#studyWrong'); if (sw) sw.onclick = () => startStudy(run.wrong.slice(), 'Từ làm sai', false);
   }
 
-  renderHome();
+  document.addEventListener('visibilitychange', () => { if (!document.hidden && !run && rollDay()) renderHome(); });
+  const go = location.hash === '#today'; if (location.hash) history.replaceState(null, '', location.pathname);
+  Browny.mountNav('');
+  renderHome(); if (go && !$('#go').disabled) $('#go').click();
 })();
 </script>
 </body>

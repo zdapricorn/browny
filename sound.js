@@ -126,8 +126,9 @@
       if (step === 0) bar++;
     }
   }
+  let held = false; // listening pages keep the music off without changing the user's setting
   function startMusic() {
-    if (playing || !ensure()) return;
+    if (held || playing || !ensure()) return;
     if (!melBus) setupMusicFx();
     playing = true; step = 0; bar = 0;
     nextTime = ctx.currentTime + 0.1;
@@ -147,6 +148,7 @@
     updateUI();
   }
   function music(on) { P.music = on; save(); on ? startMusic() : stopMusic(); }
+  function hold(on) { held = !!on; if (held) stopMusic(); else if (P.music && ctx) startMusic(); }
   function setVol(v) {
     P.vol = v; save();
     if (!ctx) return;
@@ -167,7 +169,8 @@
 
   /* ---------- Floating control ---------- */
   const css = `
-  .bs-fab{position:fixed;right:max(14px,env(safe-area-inset-right,0px));z-index:90;width:46px;height:46px;border-radius:50%;border:2px solid var(--line,#E8DDD4);background:var(--surface,#fff);color:var(--brown,#7B4B2E);display:grid;place-items:center;box-shadow:0 4px 0 var(--line,#E8DDD4);cursor:pointer;padding:0}
+  .bs-fab{flex:none;width:44px;height:44px;border-radius:50%;border:2px solid var(--line,#E8DDD4);background:var(--surface,#fff);color:var(--brown,#7B4B2E);display:grid;place-items:center;cursor:pointer;padding:0}
+  [data-sound]{display:inline-flex;flex:none;margin-left:auto}
   .bs-fab svg{width:22px;height:22px}
   .bs-fab>*{pointer-events:none}
   .bs-fab.on{background:#FDF0D5;border-color:#F2B654}
@@ -175,7 +178,7 @@
   .bs-bars i{display:block;width:3px;border-radius:2px;background:currentColor;animation:bsBar .9s ease-in-out infinite}
   .bs-bars i:nth-child(2){animation-delay:.2s}.bs-bars i:nth-child(3){animation-delay:.4s}.bs-bars i:nth-child(4){animation-delay:.1s}
   @keyframes bsBar{0%,100%{height:4px}50%{height:16px}}
-  .bs-panel{position:fixed;right:max(14px,env(safe-area-inset-right,0px));z-index:91;width:min(290px,calc(100vw - 28px));background:var(--surface,#fff);color:var(--fg,#3B2A21);border:2px solid var(--line,#E8DDD4);border-radius:20px;padding:14px;box-shadow:0 12px 30px rgba(0,0,0,.18);display:flex;flex-direction:column;gap:12px;font-family:var(--font-body,"Nunito",system-ui,sans-serif);animation:bsIn .25s cubic-bezier(.3,1.5,.5,1)}
+  .bs-panel{position:fixed;top:calc(72px + env(safe-area-inset-top,0px));right:max(14px,env(safe-area-inset-right,0px));z-index:91;width:min(290px,calc(100vw - 28px));background:var(--surface,#fff);color:var(--fg,#3B2A21);border:2px solid var(--line,#E8DDD4);border-radius:20px;padding:14px;box-shadow:0 12px 30px rgba(0,0,0,.18);display:flex;flex-direction:column;gap:12px;font-family:var(--font-body,"Nunito",system-ui,sans-serif);animation:bsIn .25s cubic-bezier(.3,1.5,.5,1)}
   @keyframes bsIn{from{transform:translateY(10px) scale(.95);opacity:0}}
   .bs-panel h4{margin:0;font-family:var(--font-display,"Baloo 2",system-ui,sans-serif);font-size:17px;font-weight:600}
   .bs-row{display:flex;justify-content:space-between;align-items:center;gap:10px;font-weight:700;font-size:14.5px}
@@ -190,16 +193,12 @@
   `;
   const NOTE = '<svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M9 18.5a3 3 0 1 1-2-2.83V5.5l12-2.5v12.5a3 3 0 1 1-2-2.83V7.6l-8 1.7z"/></svg>';
   let fab, panel;
-  function bottomOffset() { return document.getElementById('nav') && !document.getElementById('nav').hidden ? 92 : 18; }
+  // The button lives in the header slot of landing screens; exercises have no slot, so it never covers a question.
   function place() {
     if (!fab) return;
-    // Step aside while a bottom sheet, word popup or celebration is on screen.
-    const covered = document.querySelector('.sheet.show, .pop.show, .bw-ov, .top.run');
-    fab.style.display = covered ? 'none' : '';
-    if (covered && panel) { panel.remove(); panel = null; }
-    const b = bottomOffset();
-    fab.style.bottom = `calc(${b}px + env(safe-area-inset-bottom, 0px))`;
-    if (panel) panel.style.bottom = `calc(${b + 56}px + env(safe-area-inset-bottom, 0px))`;
+    const slot = document.querySelector('[data-sound]');
+    if (slot) { if (fab.parentNode !== slot) slot.append(fab); }
+    else { if (fab.isConnected) fab.remove(); if (panel) { panel.remove(); panel = null; } }
   }
   function updateUI() {
     if (!fab) return;
@@ -230,14 +229,12 @@
     const s = document.createElement('style'); s.textContent = css; document.head.appendChild(s);
     fab = document.createElement('button'); fab.className = 'bs-fab';
     fab.onclick = e => { e.stopPropagation(); ensure(); togglePanel(); };
-    document.body.appendChild(fab);
     // composedPath() still lists the panel even when the tapped switch was re-rendered away.
     document.addEventListener('click', e => { const path = e.composedPath(); if (panel && !path.includes(panel) && !path.includes(fab)) { panel.remove(); panel = null; } });
     updateUI(); place();
-    // The main page shows/hides its bottom nav when switching screens; keep the button above it.
-    new MutationObserver(place).observe(document.body, { subtree: true, childList: true, attributes: true, attributeFilter: ['hidden', 'class'] });
+    new MutationObserver(place).observe(document.body, { subtree: true, childList: true });
   }
   if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', mount); else mount();
 
-  window.BrownySound = { play, music, settings: () => ({ ...P, playing, audio: ctx ? ctx.state : 'not started' }) };
+  window.BrownySound = { play, music, hold, settings: () => ({ ...P, playing, audio: ctx ? ctx.state : 'not started' }) };
 })();

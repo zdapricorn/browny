@@ -19,8 +19,8 @@
 /* Same visual system as Browny: honey-milk ground, brownie bear accent, mint = correct, coral = wrong. */
 :root {
   --bg: #FBF7F4; --surface: #FFFFFF; --surface-2: #F3ECE6; --line: #E8DDD4;
-  --fg: #3B2A21; --fg-soft: #87736A; --brown: #7B4B2E; --brown-deep: #5A3420;
-  --honey: #F2B654; --mint: #4FB98F; --mint-soft: #E2F5EC; --coral: #E9705E; --coral-soft: #FCE8E4;
+  --fg: #3B2A21; --fg-soft: #6F5C52; --brown: #7B4B2E; --brown-deep: #5A3420;
+  --honey: #F2B654; --mint: #4FB98F; --mint-soft: #E2F5EC; --coral: #E9705E; --coral-soft: #FCE8E4; --mint-ink: #1F7F5B; --coral-ink: #B8412F;
   --sky: #3E7CC0; --sky-soft: #DCEBFA;
   --bear: #8A5636; --bear-light: #C08A63; --muzzle: #E9C9A8; --blush: #F49A8E;
   --font-display: "Baloo 2", "Nunito", ui-rounded, system-ui, sans-serif;
@@ -31,14 +31,14 @@
   :root:not([data-theme="light"]) {
     --bg: #1E1814; --surface: #2A221D; --surface-2: #352B25; --line: #46392F;
     --fg: #F5EAE2; --fg-soft: #B5A398; --brown: #D9A07A; --brown-deep: #F0C3A2;
-    --mint: #5FCB9F; --mint-soft: #1F3A2F; --coral: #F08472; --coral-soft: #452722;
+    --mint: #5FCB9F; --mint-soft: #1F3A2F; --coral: #F08472; --coral-soft: #452722; --mint-ink: #7FDDB5; --coral-ink: #F6A698;
     --sky: #8DBDF0; --sky-soft: #1E2F42; color-scheme: dark;
   }
 }
 :root[data-theme="dark"] {
   --bg: #1E1814; --surface: #2A221D; --surface-2: #352B25; --line: #46392F;
   --fg: #F5EAE2; --fg-soft: #B5A398; --brown: #D9A07A; --brown-deep: #F0C3A2;
-  --mint: #5FCB9F; --mint-soft: #1F3A2F; --coral: #F08472; --coral-soft: #452722;
+  --mint: #5FCB9F; --mint-soft: #1F3A2F; --coral: #F08472; --coral-soft: #452722; --mint-ink: #7FDDB5; --coral-ink: #F6A698;
   --sky: #8DBDF0; --sky-soft: #1E2F42; color-scheme: dark;
 }
 * { box-sizing: border-box; }
@@ -88,13 +88,13 @@ h1, h2, h3 { font-family: var(--font-display); font-weight: 600; margin: 0; text
 .clip { display: grid; grid-template-columns: 52px 1fr auto; gap: 12px; align-items: center; text-align: left; padding: 12px 14px; border-radius: 18px; background: var(--surface); border: 2px solid var(--line); box-shadow: 0 4px 0 var(--line); transition: transform .08s; }
 .clip:active { transform: translateY(3px); box-shadow: 0 1px 0 var(--line); }
 .clip .num { width: 52px; height: 52px; border-radius: 16px; display: grid; place-items: center; background: var(--sky-soft); color: var(--sky); font-family: var(--font-display); font-weight: 700; font-size: 18px; }
-.clip.done .num { background: var(--mint-soft); color: var(--mint); }
+.clip.done .num { background: var(--mint-soft); color:var(--mint-ink); }
 .clip b { display: block; font-size: 15.5px; }
 .clip small { color: var(--fg-soft); font-weight: 700; font-size: 13px; font-variant-numeric: tabular-nums; }
 .clip .tail { text-align: right; font-weight: 800; font-size: 13px; color: var(--fg-soft); font-variant-numeric: tabular-nums; }
 .clip .tail strong { display: block; font-family: var(--font-display); font-size: 20px; color: var(--brown); }
 .pill { display: inline-block; padding: 1px 8px; border-radius: 999px; font-size: 11.5px; font-weight: 800; }
-.pill.key { background: var(--mint-soft); color: var(--mint); }
+.pill.key { background: var(--mint-soft); color:var(--mint-ink); }
 .pill.nokey { background: var(--surface-2); color: var(--fg-soft); }
 .pill.draft { background: #FBEBCB; color: #9A6A12; }
 
@@ -131,27 +131,27 @@ h1, h2, h3 { font-family: var(--font-display); font-weight: 600; margin: 0; text
 .ch:hover { border-color: var(--bear-light); }
 .ch.on { background: var(--brown); border-color: var(--brown); color: #FFF8F2; animation: pick .25s cubic-bezier(.3,1.8,.5,1); }
 @keyframes pick { 50% { transform: scale(1.12); } }
-.ch.right { background: var(--mint); border-color: var(--mint); color: #fff; }
-.ch.wrong { background: var(--coral); border-color: var(--coral); color: #fff; }
-.ch.should { border-color: var(--mint); color: var(--mint); border-style: dashed; }
+.ch.right { background: var(--mint-ink); border-color: var(--mint-ink); color: var(--surface); }
+.ch.wrong { background: var(--coral-ink); border-color: var(--coral-ink); color: var(--surface); }
+.ch.should { border-color: var(--mint); color:var(--mint-ink); border-style: dashed; }
 .flag { height: 40px; border-radius: 12px; color: var(--line); display: grid; place-items: center; }
 .flag svg { width: 20px; height: 20px; }
 .flag.on { color: var(--honey); }
 
 .mark { height: 40px; display: grid; place-items: center; font-weight: 800; font-size: 20px; }
-.mark.ok { color: var(--mint); }
-.mark.no { color: var(--coral); }
+.mark.ok { color:var(--mint-ink); }
+.mark.no { color:var(--coral-ink); }
 .graded { display: flex; flex-direction: column; gap: 10px; padding: 14px; border-radius: 18px; background: var(--surface); border: 2px solid var(--line); font-size: 15px; }
 .legend { display: flex; flex-wrap: wrap; gap: 8px; font-size: 12.5px; font-weight: 800; }
 .lg { padding: 3px 10px; border-radius: 999px; border: 2px solid transparent; }
-.lg.right { background: var(--mint); color: #fff; }
-.lg.wrong { background: var(--coral); color: #fff; }
-.lg.should { border: 2px dashed var(--mint); color: var(--mint); }
+.lg.right { background: var(--mint-ink); border-color: var(--mint-ink); color: var(--surface); }
+.lg.wrong { background: var(--coral-ink); border-color: var(--coral-ink); color: var(--surface); }
+.lg.should { border: 2px dashed var(--mint); color:var(--mint-ink); }
 /* Key */
 textarea { width: 100%; min-height: 110px; padding: 12px; border-radius: 16px; border: 2px solid var(--line); background: var(--surface); font-family: ui-monospace, "SF Mono", Menlo, monospace; font-size: 15px; letter-spacing: 1px; resize: vertical; }
 .keyinfo { font-weight: 700; font-size: 14px; color: var(--fg-soft); font-variant-numeric: tabular-nums; }
-.keyinfo.ok { color: var(--mint); }
-.keyinfo.bad { color: var(--coral); }
+.keyinfo.ok { color:var(--mint-ink); }
+.keyinfo.bad { color:var(--coral-ink); }
 .btn { display: flex; align-items: center; justify-content: center; gap: 8px; width: 100%; padding: 14px 18px; border-radius: 16px; font-weight: 800; font-size: 16px; background: var(--brown); color: #FFF8F2; box-shadow: 0 5px 0 var(--brown-deep); }
 .btn:active { transform: translateY(4px); box-shadow: 0 1px 0 var(--brown-deep); }
 .btn.ghost { background: var(--surface); color: var(--fg); border: 2px solid var(--line); box-shadow: 0 5px 0 var(--line); }
@@ -169,7 +169,7 @@ textarea { width: 100%; min-height: 110px; padding: 12px; border-radius: 16px; b
 .bar .fill { height: 100%; background: var(--mint); border-radius: 999px; width: 0; transition: width .9s cubic-bezier(.2,.9,.3,1.1); }
 .wrongs { display: flex; flex-direction: column; gap: 8px; }
 .wr { display: grid; grid-template-columns: 44px 1fr auto; gap: 10px; align-items: center; padding: 10px 12px; border-radius: 14px; background: var(--surface); border: 2px solid var(--line); font-weight: 700; font-size: 14px; }
-.wr .q { font-family: var(--font-display); color: var(--coral); font-size: 18px; text-align: center; }
+.wr .q { font-family: var(--font-display); color:var(--coral-ink); font-size: 18px; text-align: center; }
 .wr button { padding: 6px 10px; border-radius: 10px; background: var(--sky-soft); color: var(--sky); font-weight: 800; font-size: 13px; white-space: nowrap; }
 .toast { position: fixed; left: 50%; bottom: calc(24px + env(safe-area-inset-bottom, 0px)); transform: translate(-50%, 20px); opacity: 0; background: var(--fg); color: var(--bg); padding: 10px 16px; border-radius: 14px; font-weight: 800; font-size: 14px; transition: .25s; pointer-events: none; z-index: 50; max-width: calc(100% - 32px); text-align: center; }
 .toast.show { opacity: 1; transform: translate(-50%, 0); }
@@ -211,6 +211,7 @@ textarea { width: 100%; min-height: 110px; padding: 12px; border-radius: 16px; b
 <div id="app"></div>
 <div class="toast" id="toast"></div>
 
+<script src="core.js"></script>
 <script src="sound.js"></script>
 <script src="rewards.js"></script>
 <script>
@@ -284,9 +285,8 @@ textarea { width: 100%; min-height: 110px; padding: 12px; border-radius: 16px; b
 
   /* ---------- Storage (per device) ---------- */
   const KEY = 'browny-listening-v1';
-  let S = { keys: {}, drafts: {}, results: {} };
-  try { const raw = localStorage.getItem(KEY); if (raw) S = { ...S, ...JSON.parse(raw) }; } catch (e) {}
-  const save = () => { try { localStorage.setItem(KEY, JSON.stringify(S)); } catch (e) {} };
+  const S = Browny.load(KEY, { keys: {}, drafts: {}, results: {} });
+  const save = () => Browny.store(KEY, S);
   // A key typed in by the user overrides the built-in one.
   const keyFor = id => S.keys[id] || (BUILTIN[id] && BUILTIN[id][0]) || null;
 
@@ -299,11 +299,8 @@ textarea { width: 100%; min-height: 110px; padding: 12px; border-radius: 16px; b
   let toastT;
   const toast = m => { const t = $('#toast'); t.textContent = m; t.classList.add('show'); clearTimeout(toastT); toastT = setTimeout(() => t.classList.remove('show'), 1900); };
   const emptyDraft = () => ({ answers: Array(N).fill(null), flags: Array(N).fill(false), times: Array(N).fill(null) });
-  // Rough linear mapping onto the Listening scale (31–68), not ETS's official conversion table.
-  // Section 1 converted score ranges from the ETS practice book (page 141); we show the midpoint.
-  const S1_ROWS = [48, 45, 42, 39, 36, 33, 30, 27, 24, 21, 18, 15, 12, 9, 0];
-  const S1_SCALE = [[64, 68], [59, 62], [56, 58], [54, 56], [52, 54], [51, 52], [49, 50], [48, 49], [46, 47], [45, 46], [43, 44], [40, 42], [36, 39], [32, 33], [31, 31]];
-  const estimate = correct => { const r = S1_SCALE[S1_ROWS.findIndex(m => correct >= m)]; return Math.round((r[0] + r[1]) / 2); };
+  const estimate = correct => { const r = Browny.range('L', correct); return Math.round((r[0] + r[1]) / 2); };
+  const band = correct => Browny.show(Browny.range('L', correct));
 
   function bear(mood = 'idle') {
     return `<svg class="bear" data-mood="${mood}" viewBox="0 0 200 220" role="img" aria-label="Gấu Browny đeo tai nghe">
@@ -352,7 +349,7 @@ textarea { width: 100%; min-height: 110px; padding: 12px; border-radius: 16px; b
     if (player) { try { player.destroy(); } catch (e) {} player = null; }
     player = new YT.Player('yt', {
       videoId: current.id,
-      playerVars: { controls: 0, disablekb: 1, rel: 0, playsinline: 1, modestbranding: 1, fs: 0, iv_load_policy: 3 },
+      playerVars: { start: Math.floor((S.results[current.id] ? 0 : S.drafts[current.id].pos) || 0), controls: 0, disablekb: 1, rel: 0, playsinline: 1, modestbranding: 1, fs: 0, iv_load_policy: 3 },
       events: {
         onReady: () => { player.setVolume(+($('#vol')?.value || 80)); startTick(); },
         onStateChange: e => { const b = $('#playBtn'); if (b) b.innerHTML = e.data === YT.PlayerState.PLAYING ? ICON.pause : ICON.play; },
@@ -365,6 +362,7 @@ textarea { width: 100%; min-height: 110px; padding: 12px; border-radius: 16px; b
     tick = setInterval(() => {
       if (!player || !player.getCurrentTime) return;
       const t = player.getCurrentTime(), d = player.getDuration() || current.dur;
+      const d0 = S.drafts[current.id]; if (d0 && t > 5 && Math.abs(t - (d0.pos || 0)) > 5) { d0.pos = Math.floor(t); save(); }
       const tEl = $('#tNow'); if (tEl) tEl.textContent = fmt(t);
       const dEl = $('#tDur'); if (dEl) dEl.textContent = '/ ' + fmt(d);
       const sc = $('#scrub'); if (sc && !sc.dataset.drag) { sc.max = Math.floor(d); sc.value = Math.floor(t); }
@@ -375,12 +373,12 @@ textarea { width: 100%; min-height: 110px; padding: 12px; border-radius: 16px; b
 
   /* ---------- Screens ---------- */
   function renderList() {
-    clearInterval(tick); if (player) { try { player.destroy(); } catch (e) {} player = null; } current = null;
+    clearInterval(tick); if (player) { try { player.destroy(); } catch (e) {} player = null; } current = null; BrownySound.hold(false);
     const done = CLIPS.filter(c => S.results[c.id]).length;
     app.innerHTML = `<div class="screen">
-      <div class="top"><a class="back" href="index.html">${ICON.back}Browny</a><h1>Luyện nghe</h1></div>
+      <div class="top"><a class="back" href="index.html">${ICON.back}Browny</a><h1>Luyện nghe</h1><span data-sound></span></div>
       <div class="hero">${bear(done ? 'happy' : 'idle')}<div class="bubble">${done ? `Đã làm ${done}/${CLIPS.length} bài rồi, giỏi quá! Chọn bài tiếp theo nhé.` : 'Chọn một bài, đeo tai nghe vào và làm như thi thật nhé!'}</div></div>
-      <div class="notice">Mỗi bài có 50 câu, chia Part A, B, C. Câu hỏi được đọc trong clip, 4 phương án hiện trên video. Bạn chọn đáp án ở phiếu trả lời. Trả lời đủ 50 câu là app tự chấm và tô màu đúng sai.</div>
+      <div class="notice">Mỗi bài có 50 câu, chia Part A, B, C. Câu hỏi được đọc trong clip, 4 phương án hiện trên video. Chọn đáp án ở phiếu trả lời rồi bấm Nộp bài, app sẽ chấm và tô màu đúng sai.</div>
       <div class="label">${CLIPS.length} bài · mới nhất ở trên</div>
       <div class="list">
         ${CLIPS.map((c, i) => {
@@ -391,18 +389,20 @@ textarea { width: 100%; min-height: 110px; padding: 12px; border-radius: 16px; b
             <span><b>${esc(c.title)}</b><small>${fmtDate(c.date)} · ${fmt(c.dur)}</small><br>
               ${k ? '<span class="pill key">Đã có đáp án</span>' : '<span class="pill nokey">Chưa có đáp án</span>'}
               ${!r && answered ? `<span class="pill draft">Đang làm ${answered}/50</span>` : ''}</span>
-            <span class="tail">${r ? `<strong>${r.est}</strong>${r.correct}/50` : ''}</span>
+            <span class="tail">${r ? `<strong>${band(r.correct)}</strong>${r.correct}/50` : ''}</span>
           </button>`;
         }).join('')}
       </div>
     </div>`;
     app.querySelectorAll('.clip').forEach(b => b.onclick = () => openClip(b.dataset.id));
+    Browny.busy(false);
   }
 
   let panel = 'sheet';
   const revealed = {};
   function openClip(id, tab = null) {
     current = CLIPS.find(c => c.id === id);
+    Browny.busy(true); BrownySound.hold(true); // background music must not play over the recording
     if (!S.drafts[id]) S.drafts[id] = emptyDraft();
     panel = tab || (S.results[id] ? 'result' : 'sheet');
     app.innerHTML = `<div class="screen">
@@ -462,8 +462,8 @@ textarea { width: 100%; min-height: 110px; padding: 12px; border-radius: 16px; b
     if (panel === 'sheet') {
       const shown = res ? res.answers : d.answers;
       box.innerHTML = `<div class="screen">
-        ${res ? `<div class="graded"><div><b>${res.correct}/50 câu đúng</b> · điểm ước tính ${res.est}</div>
-          <div class="legend"><span class="lg right">Đúng</span><span class="lg wrong">Bạn chọn sai</span><span class="lg should">Đáp án đúng</span></div>
+        ${res ? `<div class="graded"><div><b>${res.correct}/50 câu đúng</b> · điểm ước tính ${band(res.correct)}</div>
+          <div class="legend"><span class="lg right">Đúng</span><span class="lg wrong">Chọn sai</span><span class="lg should">Đáp án đúng</span></div>
           <button class="btn ghost" id="toResult">Xem phân tích và nghe lại câu sai</button></div>` : ''}
         ${PARTS.map(p => `<div class="part"><h3>${p.name} <span>${p.desc} · câu ${p.from}–${p.to}</span></h3>
           ${Array.from({ length: p.to - p.from + 1 }, (_, k) => {
@@ -488,10 +488,8 @@ textarea { width: 100%; min-height: 110px; padding: 12px; border-radius: 16px; b
             d.times[i] = now();
             row.querySelectorAll('.ch').forEach(x => x.classList.toggle('on', x.dataset.l === d.answers[i]));
             save(); updateAnswered();
-            if (d.answers.every(Boolean) && keyFor(current.id)) {
-              toast('Đã trả lời đủ 50 câu, chấm điểm nè!');
-              setTimeout(() => grade('sheet'), 600);
-            }
+            BrownyRewards.studied();
+            if (d.answers.every(Boolean)) toast('Đủ 50 câu rồi, xem lại rồi bấm Nộp bài nha!');
           });
           row.querySelector('.flag').onclick = e => { d.flags[i] = !d.flags[i]; e.currentTarget.classList.toggle('on', d.flags[i]); save(); updateAnswered(); };
         });
@@ -506,7 +504,7 @@ textarea { width: 100%; min-height: 110px; padding: 12px; border-radius: 16px; b
 
     if (panel === 'key') {
       if (key && !res && !revealed[current.id]) {
-        box.innerHTML = `<div class="screen"><div class="notice">Bài này đã có sẵn đáp án, lấy từ màn hình đáp án ở cuối clip. Làm xong bài thì app tự chấm, không cần mở ra xem.</div>
+        box.innerHTML = `<div class="screen"><div class="notice">Bài này đã có sẵn đáp án, lấy từ màn hình đáp án ở cuối clip. Nộp bài là app chấm, không cần mở ra xem.</div>
           <button class="btn ghost" id="reveal">Vẫn hiện đáp án</button></div>`;
         $('#reveal').onclick = () => { revealed[current.id] = true; renderPanel(); };
         return;
@@ -545,14 +543,14 @@ textarea { width: 100%; min-height: 110px; padding: 12px; border-radius: 16px; b
       for (let i = 0; i < N; i++) if (res.answers[i] !== key[i]) wrong.push(i);
       box.innerHTML = `<div class="screen">
         <div class="score-box">${bear(res.correct >= 35 ? 'happy' : 'idle')}
-          <div><div class="label">Điểm Listening ước tính</div><div class="big">${res.est}</div>
+          <div><div class="label">Điểm Listening ước tính</div><div class="big">${band(res.correct)}</div>
           <div class="keyinfo">${res.correct}/50 câu đúng · thang 31–68 · quy đổi theo bảng trong đề luyện ETS</div></div></div>
         <div class="bars">
           ${PARTS.map(p => { const tot = p.to - p.from + 1; const c = res.byPart[p.name]; return `<div class="bar"><span>${p.name}</span><span class="track"><span class="fill" data-w="${(c / tot) * 100}"></span></span><span>${c}/${tot}</span></div>`; }).join('')}
         </div>
         ${wrong.length ? `<h3>Câu sai hoặc bỏ trống (${wrong.length})</h3>
         <div class="wrongs">${wrong.map(i => `<div class="wr"><span class="q">${i + 1}</span>
-          <span>Bạn chọn <b>${res.answers[i] || '–'}</b> · đáp án <b>${key[i]}</b>${res.flags[i] ? ' · đã đánh dấu phân vân' : ''}</span>
+          <span>Đã chọn <b>${res.answers[i] || '–'}</b> · đáp án <b>${key[i]}</b>${res.flags[i] ? ' · đã đánh dấu phân vân' : ''}</span>
           ${res.times[i] != null ? `<button data-t="${res.times[i]}">Nghe lại ${fmt(Math.max(0, res.times[i] - 20))}</button>` : '<span></span>'}</div>`).join('')}</div>` : '<div class="notice">Đúng hết 50 câu. Xuất sắc!</div>'}
         <button class="btn ghost" id="redo">Làm lại bài này</button>
       </div>`;
@@ -587,7 +585,8 @@ textarea { width: 100%; min-height: 110px; padding: 12px; border-radius: 16px; b
   function grade(target = 'result') {
     const d = S.drafts[current.id], key = keyFor(current.id);
     S.results[current.id] = { ...d, answers: d.answers.slice(), flags: d.flags.slice(), times: d.times.slice(), ...score(d.answers, key), at: new Date().toISOString() };
-    save(); panel = target; renderPanel();
+    delete d.pos; save(); panel = target; renderPanel();
+    { const x = S.results[current.id]; Browny.addScore('L', x.correct, N, current.title, x.at); }
     BrownyRewards.finish({ kind: 'listening', correct: S.results[current.id].correct, total: N });
     if (player && player.pauseVideo) player.pauseVideo();
     window.scrollTo({ top: 0, behavior: 'smooth' });
@@ -597,7 +596,11 @@ textarea { width: 100%; min-height: 110px; padding: 12px; border-radius: 16px; b
     Object.assign(r, score(r.answers, keyFor(current.id))); save();
   }
 
-  renderList();
+  const h = location.hash.slice(1); if (h) history.replaceState(null, '', location.pathname);
+  Browny.mountNav('');
+  const open = h.startsWith('c=') ? CLIPS.find(c => c.id === h.slice(2))
+    : h === 'next' ? CLIPS.find(c => !S.results[c.id] && S.drafts[c.id] && S.drafts[c.id].answers.some(Boolean)) || CLIPS.find(c => !S.results[c.id] && !/trùng/.test(c.title)) : null;
+  if (open) openClip(open.id); else renderList();
 })();
 </script>
 </body>

@@ -20,8 +20,8 @@
    Passages use a serif face so they read like the printed test booklet. */
 :root {
   --bg: #FBF7F4; --surface: #FFFFFF; --surface-2: #F3ECE6; --line: #E8DDD4;
-  --fg: #3B2A21; --fg-soft: #87736A; --brown: #7B4B2E; --brown-deep: #5A3420;
-  --honey: #F2B654; --honey-soft: #FDF0D5; --mint: #4FB98F; --mint-soft: #E2F5EC; --coral: #E9705E; --coral-soft: #FCE8E4;
+  --fg: #3B2A21; --fg-soft: #6F5C52; --brown: #7B4B2E; --brown-deep: #5A3420;
+  --honey: #F2B654; --honey-soft: #FDF0D5; --mint: #4FB98F; --mint-soft: #E2F5EC; --coral: #E9705E; --coral-soft: #FCE8E4; --mint-ink: #1F7F5B; --coral-ink: #B8412F;
   --leaf: #2F9468; --leaf-soft: #DDF2E7;
   --bear: #8A5636; --bear-light: #C08A63; --muzzle: #E9C9A8; --blush: #F49A8E;
   --font-display: "Baloo 2", "Nunito", ui-rounded, system-ui, sans-serif;
@@ -33,14 +33,14 @@
   :root:not([data-theme="light"]) {
     --bg: #1E1814; --surface: #2A221D; --surface-2: #352B25; --line: #46392F;
     --fg: #F5EAE2; --fg-soft: #B5A398; --brown: #D9A07A; --brown-deep: #F0C3A2;
-    --honey-soft: #4A3A1E; --mint: #5FCB9F; --mint-soft: #1F3A2F; --coral: #F08472; --coral-soft: #452722;
+    --honey-soft: #4A3A1E; --mint: #5FCB9F; --mint-soft: #1F3A2F; --coral: #F08472; --coral-soft: #452722; --mint-ink: #7FDDB5; --coral-ink: #F6A698;
     --leaf: #7FD4AC; --leaf-soft: #1F3A2F; color-scheme: dark;
   }
 }
 :root[data-theme="dark"] {
   --bg: #1E1814; --surface: #2A221D; --surface-2: #352B25; --line: #46392F;
   --fg: #F5EAE2; --fg-soft: #B5A398; --brown: #D9A07A; --brown-deep: #F0C3A2;
-  --honey-soft: #4A3A1E; --mint: #5FCB9F; --mint-soft: #1F3A2F; --coral: #F08472; --coral-soft: #452722;
+  --honey-soft: #4A3A1E; --mint: #5FCB9F; --mint-soft: #1F3A2F; --coral: #F08472; --coral-soft: #452722; --mint-ink: #7FDDB5; --coral-ink: #F6A698;
   --leaf: #7FD4AC; --leaf-soft: #1F3A2F; color-scheme: dark;
 }
 * { box-sizing: border-box; }
@@ -80,7 +80,7 @@ h1, h2, h3 { font-family: var(--font-display); font-weight: 600; margin: 0; text
 .back:hover { background: var(--surface-2); }
 .top h1 { font-size: 22px; color: var(--brown); flex: 1; min-width: 0; }
 .clock { font-weight: 800; font-size: 14px; padding: 4px 10px; border-radius: 999px; background: var(--surface-2); color: var(--brown); font-variant-numeric: tabular-nums; }
-.clock.low { background: var(--coral-soft); color: var(--coral); }
+.clock.low { background: var(--coral-soft); color:var(--coral-ink); }
 .hero { display: grid; grid-template-columns: 96px 1fr; gap: 12px; align-items: end; padding: 14px 16px 0; background: var(--surface); border: 2px solid var(--line); border-radius: 22px; overflow: hidden; }
 .hero svg { width: 96px; height: 106px; display: block; }
 .bubble { align-self: center; background: var(--surface-2); border-radius: 16px; padding: 10px 12px; font-weight: 700; font-size: 14.5px; margin-bottom: 14px; min-width: 0; }
@@ -95,7 +95,7 @@ h1, h2, h3 { font-family: var(--font-display); font-weight: 600; margin: 0; text
 .card:active { transform: translateY(3px); box-shadow: 0 1px 0 var(--line); }
 .card .ic { width: 52px; height: 52px; border-radius: 16px; display: grid; place-items: center; background: var(--leaf-soft); color: var(--leaf); font-family: var(--font-display); font-weight: 700; font-size: 18px; }
 .card .ic svg { width: 26px; height: 26px; }
-.card.done .ic { background: var(--mint-soft); color: var(--mint); }
+.card.done .ic { background: var(--mint-soft); color:var(--mint-ink); }
 .card b { display: block; font-size: 15.5px; }
 .card small { color: var(--fg-soft); font-weight: 700; font-size: 13px; }
 .card .tail { text-align: right; font-weight: 800; font-size: 13px; color: var(--fg-soft); font-variant-numeric: tabular-nums; }
@@ -156,9 +156,9 @@ h1, h2, h3 { font-family: var(--font-display); font-weight: 600; margin: 0; text
 .opt.sel { border-color: var(--brown); background: var(--surface-2); }
 .opt.sel .k { border-color: var(--brown); color: var(--brown); }
 .opt.right { border-color: var(--mint); background: var(--mint-soft); animation: pop .4s cubic-bezier(.3,1.8,.5,1); }
-.opt.right .k { background: var(--mint); border-color: var(--mint); color: #fff; }
+.opt.right .k { background: var(--mint-ink); border-color: var(--mint-ink); color: var(--surface); }
 .opt.wrong { border-color: var(--coral); background: var(--coral-soft); animation: shake .4s; }
-.opt.wrong .k { background: var(--coral); border-color: var(--coral); color: #fff; }
+.opt.wrong .k { background: var(--coral-ink); border-color: var(--coral-ink); color: var(--surface); }
 .opt[disabled] { cursor: default; }
 @keyframes pop { 40% { transform: scale(1.03); } }
 @keyframes shake { 20%, 60% { transform: translateX(-6px); } 40%, 80% { transform: translateX(6px); } }
@@ -166,8 +166,8 @@ h1, h2, h3 { font-family: var(--font-display); font-weight: 600; margin: 0; text
 .feedback.ok { background: var(--mint-soft); }
 .feedback.no { background: var(--coral-soft); }
 .feedback b { font-family: var(--font-display); font-size: 17px; }
-.feedback.ok b { color: var(--mint); }
-.feedback.no b { color: var(--coral); }
+.feedback.ok b { color:var(--mint-ink); }
+.feedback.no b { color:var(--coral-ink); }
 .evbtn { align-self: flex-start; font-size: 13px; font-weight: 800; color: var(--brown); background: var(--honey-soft); padding: 5px 10px; border-radius: 10px; }
 .btn { display: flex; align-items: center; justify-content: center; gap: 8px; width: 100%; padding: 14px 18px; border-radius: 16px; font-weight: 800; font-size: 16px; background: var(--brown); color: #FFF8F2; box-shadow: 0 5px 0 var(--brown-deep); }
 .btn:active { transform: translateY(4px); box-shadow: 0 1px 0 var(--brown-deep); }
@@ -185,11 +185,11 @@ h1, h2, h3 { font-family: var(--font-display); font-weight: 600; margin: 0; text
 .srow .n { font-weight: 800; color: var(--fg-soft); text-align: right; font-variant-numeric: tabular-nums; }
 .ch { height: 40px; border-radius: 12px; border: 2px solid var(--line); background: var(--surface); font-family: var(--font-display); font-weight: 600; color: var(--fg-soft); }
 .ch.on { background: var(--brown); border-color: var(--brown); color: #FFF8F2; }
-.ch.right { background: var(--mint); border-color: var(--mint); color: #fff; }
-.ch.wrong { background: var(--coral); border-color: var(--coral); color: #fff; }
-.ch.should { border: 2px dashed var(--mint); color: var(--mint); }
+.ch.right { background: var(--mint-ink); border-color: var(--mint-ink); color: var(--surface); }
+.ch.wrong { background: var(--coral-ink); border-color: var(--coral-ink); color: var(--surface); }
+.ch.should { border: 2px dashed var(--mint); color:var(--mint-ink); }
 .mark { text-align: center; font-weight: 800; font-size: 20px; }
-.mark.ok { color: var(--mint); } .mark.no { color: var(--coral); }
+.mark.ok { color:var(--mint-ink); } .mark.no { color:var(--coral-ink); }
 .flag { height: 40px; border-radius: 12px; color: var(--line); display: grid; place-items: center; }
 .flag svg { width: 20px; height: 20px; } .flag.on { color: var(--honey); }
 
@@ -201,7 +201,7 @@ h1, h2, h3 { font-family: var(--font-display); font-weight: 600; margin: 0; text
 .review { display: flex; flex-direction: column; gap: 8px; }
 .rv { display: grid; grid-template-columns: 40px 1fr; gap: 10px; padding: 10px 12px; border-radius: 14px; background: var(--surface); border: 2px solid var(--line); font-size: 14px; font-weight: 600; }
 .rv .q { font-family: var(--font-display); font-size: 18px; text-align: center; }
-.rv.ok .q { color: var(--mint); } .rv.no .q { color: var(--coral); }
+.rv.ok .q { color:var(--mint-ink); } .rv.no .q { color:var(--coral-ink); }
 .rv p { margin: 4px 0 0; color: var(--fg-soft); }
 
 /* Word popover */
@@ -251,21 +251,30 @@ h1, h2, h3 { font-family: var(--font-display); font-weight: 600; margin: 0; text
 <div id="app"></div>
 <div class="pop" id="pop"><div class="pop-inner" id="popInner"></div></div>
 <div class="toast" id="toast"></div>
+<script src="core.js"></script>
 <script src="sound.js"></script>
 <script src="rewards.js"></script>
 <script src="reading-data.js" charset="utf-8"></script>
 <script>
 (() => {
-  const { PASSAGES, ETS_SETS, convertS3 } = window.BROWNY_READING;
+  const { PASSAGES, ETS_SETS } = window.BROWNY_READING;
   const byId = Object.fromEntries(PASSAGES.map(p => [p.id, p]));
   const TYPES = { main: 'Ý chính', detail: 'Chi tiết', vocab: 'Từ vựng', reference: 'Đại từ thay thế', inference: 'Suy luận', except: 'NOT / EXCEPT', purpose: 'Mục đích tác giả' };
   const L = 'ABCD';
 
   /* ---------- Storage ---------- */
   const KEY = 'browny-reading-v1';
-  let S = { done: {}, typeStats: {}, vocab: [], ets: {} };
-  try { const raw = localStorage.getItem(KEY); if (raw) S = { ...S, ...JSON.parse(raw) }; } catch (e) {}
-  const save = () => { try { localStorage.setItem(KEY, JSON.stringify(S)); } catch (e) {} };
+  const S = Browny.load(KEY, { done: {}, typeStats: {}, vocab: [], ets: {} });
+  const save = () => Browny.store(KEY, S);
+  // The open exercise is saved after every tap; the clock pauses while the app is closed.
+  const RKEY = 'browny-reading-run-v1';
+  const saveRun = () => { if (run) Browny.store(RKEY, run.mode === 'test' ? { mode: 'test', pids: run.ps.map(p => p.id), cur: run.cur, answers: run.answers, left: run.left } : { mode: 'practice', pids: [run.p.id], results: run.results }); };
+  const savedRun = () => { const o = Browny.load(RKEY, { mode: '', pids: [], results: [], answers: [] });
+    if (!o.pids.length || !o.pids.every(id => byId[id])) return null;
+    if (o.mode === 'test') return o.answers.length === o.pids.length && o.left > 0 ? o : null;
+    return o.mode === 'practice' && o.results.length && o.results.length < byId[o.pids[0]].questions.length ? o : null; };
+  const dropRun = () => localStorage.removeItem(RKEY);
+  const addMiss = items => Browny.miss.add(items.filter(x => x.picked !== x.qq.answer).map(x => ({ id: `r:${x.p.id}:${x.p.questions.indexOf(x.qq)}`, skill: 'R' })));
 
   /* ---------- Helpers ---------- */
   const $ = s => document.querySelector(s);
@@ -274,7 +283,6 @@ h1, h2, h3 { font-family: var(--font-display); font-weight: 600; margin: 0; text
   const shuffle = a => { a = a.slice(); for (let i = a.length - 1; i > 0; i--) { const j = Math.floor(Math.random() * (i + 1)); [a[i], a[j]] = [a[j], a[i]]; } return a; };
   let toastT;
   const toast = m => { const t = $('#toast'); t.textContent = m; t.classList.add('show'); clearTimeout(toastT); toastT = setTimeout(() => t.classList.remove('show'), 1800); };
-  const fmt = s => { s = Math.max(0, Math.ceil(s)); return `${Math.floor(s / 60)}:${String(s % 60).padStart(2, '0')}`; };
   function confetti(el) {
     const r = el.getBoundingClientRect(), colors = ['#F2B654', '#4FB98F', '#E9705E', '#C08A63'];
     for (let i = 0; i < 14; i++) {
@@ -285,7 +293,7 @@ h1, h2, h3 { font-family: var(--font-display); font-weight: 600; margin: 0; text
     }
   }
   let timer = null;
-  const stopTimer = () => { clearInterval(timer); timer = null; };
+  const stopTimer = () => { if (timer) timer.stop(); timer = null; };
 
   function bear(mood = 'idle') {
     return `<svg class="bear" data-mood="${mood}" viewBox="0 0 200 220" role="img" aria-label="Gấu Browny đọc sách">
@@ -333,12 +341,12 @@ h1, h2, h3 { font-family: var(--font-display); font-weight: 600; margin: 0; text
   function bindPassage(box, p) {
     box.querySelectorAll('.gw').forEach(w => w.onclick = () => showWord(w.dataset.w, p));
   }
-  function highlight(box, ev) {
+  function highlight(box, ev, jump = true) {
     box.querySelectorAll('.ln').forEach(l => { const n = +l.dataset.n; l.classList.toggle('ev', !!ev && n >= ev[0] && n <= ev[1]); });
     if (ev) {
       const first = box.querySelector(`.ln[data-n="${ev[0]}"]`);
       if (first) box.scrollTo({ top: first.offsetTop - box.clientHeight / 3, behavior: 'smooth' });
-      if (window.innerWidth < 744) box.scrollIntoView({ behavior: 'smooth', block: 'start' });
+      if (jump && window.innerWidth < 744) box.scrollIntoView({ behavior: 'smooth', block: 'start' });
     }
   }
   function showWord(w, p) {
@@ -359,13 +367,15 @@ h1, h2, h3 { font-family: var(--font-display); font-weight: 600; margin: 0; text
 
   /* ---------- Home ---------- */
   function renderHome() {
-    stopTimer(); hidePop(); app.classList.remove('wide');
+    stopTimer(); run = null; hidePop(); app.classList.remove('wide');
+    const old = savedRun();
     const doneCount = PASSAGES.filter(p => S.done[p.id]).length;
     const typeRows = Object.entries(TYPES).filter(([k]) => S.typeStats[k]?.n);
     app.innerHTML = `<div class="screen">
-      <div class="top"><a class="back" href="index.html">${ICON.back}Browny</a><h1>Đọc hiểu</h1></div>
+      <div class="top"><a class="back" href="index.html">${ICON.back}Browny</a><h1>Đọc hiểu</h1><span data-sound></span></div>
+      ${old ? `<button class="btn" id="resume">Làm tiếp ${old.mode === 'test' ? `mini test · còn ${Browny.fmt(old.left)}` : `câu ${old.results.length + 1}/${byId[old.pids[0]].questions.length}`}</button>` : ''}
       <div class="hero">${bear(doneCount ? 'happy' : 'idle')}<div class="bubble">${doneCount ? `Đã đọc ${doneCount}/${PASSAGES.length} bài rồi! Chạm vào từ có gạch chấm để xem nghĩa nhé.` : 'Đọc một bài, trả lời 10 câu. Từ nào có gạch chấm thì chạm vào để xem nghĩa nhé!'}</div></div>
-      ${typeRows.length ? `<div class="section-title"><h2>Dạng câu của bạn</h2><span class="label">% đúng</span></div>
+      ${typeRows.length ? `<div class="section-title"><h2>Kết quả theo dạng câu</h2><span class="label">% đúng</span></div>
         <div class="stats">${typeRows.map(([k, name]) => { const t = S.typeStats[k], pct = Math.round(t.c / t.n * 100);
           return `<div class="bar"><span>${name}</span><span class="track"><span class="fill ${pct < 50 ? 'weak' : pct < 75 ? 'mid' : ''}" data-w="${pct}"></span></span><span>${t.c}/${t.n}</span></div>`; }).join('')}</div>` : ''}
       <div class="section-title"><h2>Bài đọc luyện tập</h2><span class="label">${PASSAGES.length} bài · 10 câu</span></div>
@@ -373,7 +383,7 @@ h1, h2, h3 { font-family: var(--font-display); font-weight: 600; margin: 0; text
         return `<button class="card ${d ? 'done' : ''}" data-p="${p.id}"><span class="ic">${i + 1}</span>
           <span><b>${esc(p.title)}</b><small>${p.topic} · ${p.questions.length} câu · ${'●'.repeat(p.level)}${'○'.repeat(3 - p.level)}</small></span>
           <span class="tail">${d ? `<strong>${d.correct}/${d.total}</strong>lần gần nhất` : ''}</span></button>`; }).join('')}
-      <button class="card" id="mini"><span class="ic">${ICON.clock}</span><span><b>Mini test ${PASSAGES.length} bài</b><small>${PASSAGES.length * 10} câu · ${PASSAGES.reduce((s, p) => s + p.minutes, 0)} phút · chấm cuối bài như thi thật</small></span><span class="tail">${S.mini ? `<strong>${S.mini.correct}/${S.mini.total}</strong>` : ''}</span></button></div>
+      <button class="card" id="mini"><span class="ic">${ICON.clock}</span><span><b>Mini test 3 bài</b><small>30 câu · 33 phút · chấm cuối bài như thi thật</small></span><span class="tail">${S.mini ? `<strong>${S.mini.correct}/${S.mini.total}</strong>` : ''}</span></button></div>
       <div class="section-title"><h2>Đề ETS trong sách</h2><span class="label">Phiếu trả lời</span></div>
       <div class="notice">Đọc bài trong sách hoặc file PDF "TOEFL ITP Practice Test Level 1 Vol. 3", chọn đáp án ở phiếu, app chấm và quy đổi điểm theo bảng của ETS.</div>
       <div class="list">${ETS_SETS.map(e => { const r = S.ets[e.id]?.result;
@@ -385,15 +395,18 @@ h1, h2, h3 { font-family: var(--font-display); font-weight: 600; margin: 0; text
     requestAnimationFrame(() => app.querySelectorAll('.fill').forEach(f => f.style.width = f.dataset.w + '%'));
     app.querySelectorAll('[data-p]').forEach(b => b.onclick = () => startPractice(b.dataset.p));
     app.querySelectorAll('[data-e]').forEach(b => b.onclick = () => renderEts(b.dataset.e));
-    $('#mini').onclick = () => startTest(PASSAGES.map(p => p.id));
+    $('#mini').onclick = () => startTest(shuffle(PASSAGES).sort((a, b) => !!S.done[a.id] - !!S.done[b.id]).slice(0, 3).map(p => p.id));
+    if (old) $('#resume').onclick = () => old.mode === 'test' ? startTest(old.pids, old) : startPractice(old.pids[0], old.results);
+    Browny.busy(false);
     $('#vocab').onclick = renderVocab;
   }
 
   /* ---------- Practice (feedback after each question) ---------- */
   let run = null;
-  function startPractice(pid) {
+  function startPractice(pid, results = []) {
     const p = byId[pid];
-    run = { mode: 'practice', p, i: 0, picked: null, locked: false, results: [] };
+    Browny.busy(true);
+    run = { mode: 'practice', p, i: results.length, picked: null, locked: false, results };
     renderPractice();
   }
   function renderPractice() {
@@ -418,7 +431,7 @@ h1, h2, h3 { font-family: var(--font-display); font-weight: 600; margin: 0; text
     const box = $('#passage');
     bindPassage(box, p);
     $('#expand').onclick = () => { box.classList.toggle('full'); $('#expand').textContent = box.classList.contains('full') ? 'Thu gọn bài đọc' : 'Mở rộng bài đọc'; };
-    $('#back').onclick = renderHome;
+    $('#back').onclick = () => run.results.length === p.questions.length ? nextPractice() : renderHome();
     app.querySelectorAll('.opt').forEach(b => b.onclick = () => {
       if (run.locked) return;
       run.picked = +b.dataset.k;
@@ -431,14 +444,14 @@ h1, h2, h3 { font-family: var(--font-display); font-weight: 600; margin: 0; text
       run.locked = true;
       const ok = run.picked === qq.answer;
       run.results.push({ type: qq.type, ok, picked: run.picked });
-      BrownyRewards.answer(ok);
+      BrownyRewards.answer(ok); saveRun();
       const opts = app.querySelectorAll('.opt');
       opts.forEach(b => b.disabled = true);
       opts[qq.answer].classList.add('right');
       if (!ok) opts[run.picked].classList.add('wrong'); else confetti(opts[qq.answer]);
       $('#fb').innerHTML = `<div class="feedback ${ok ? 'ok' : 'no'}"><b>${ok ? 'Chính xác!' : `Đáp án đúng: ${L[qq.answer]}`}</b><span>${esc(qq.explain)}</span>
         <button class="evbtn" id="evb">Xem bằng chứng: dòng ${qq.ev[0]}${qq.ev[1] !== qq.ev[0] ? '–' + qq.ev[1] : ''}</button></div>`;
-      highlight(box, qq.ev);
+      highlight(box, qq.ev, false);
       $('#evb').onclick = () => highlight(box, qq.ev);
       $('#check').textContent = run.i < p.questions.length - 1 ? 'Câu tiếp theo' : 'Xem kết quả';
     };
@@ -446,6 +459,8 @@ h1, h2, h3 { font-family: var(--font-display); font-weight: 600; margin: 0; text
   function nextPractice() {
     if (run.i < run.p.questions.length - 1) { run.i++; renderPractice(); window.scrollTo({ top: 0 }); return; }
     const correct = run.results.filter(r => r.ok).length;
+    dropRun();
+    addMiss(run.p.questions.map((qq, k) => ({ p: run.p, qq, picked: run.results[k].picked })));
     S.done[run.p.id] = { correct, total: run.results.length, at: Date.now() };
     BrownyRewards.finish({ kind: 'reading', correct, total: run.results.length });
     recordTypes(run.results); save();
@@ -453,23 +468,21 @@ h1, h2, h3 { font-family: var(--font-display); font-weight: 600; margin: 0; text
   }
 
   /* ---------- Test (no feedback until the end) ---------- */
-  function startTest(pids) {
+  function startTest(pids, old) {
     const ps = pids.map(id => byId[id]);
-    run = { mode: 'test', ps, cur: 0, answers: ps.map(p => Array(p.questions.length).fill(null)), deadline: Date.now() + ps.reduce((s, p) => s + p.minutes, 0) * 60000 };
-    stopTimer();
-    timer = setInterval(() => {
-      const left = (run.deadline - Date.now()) / 1000, c = $('#clock');
-      if (left <= 0) { stopTimer(); toast('Hết giờ! Tự động nộp bài.'); finishTest(); return; }
-      if (c) { c.textContent = fmt(left); c.classList.toggle('low', left < 120); }
-    }, 500);
+    stopTimer(); Browny.busy(true);
+    run = { mode: 'test', ps, cur: old ? old.cur || 0 : 0, answers: old ? old.answers : ps.map(p => Array(p.questions.length).fill(null)), left: old ? old.left : ps.reduce((s, p) => s + p.minutes, 0) * 60000 };
     renderTest();
+    timer = Browny.clock({ left: run.left, save: saveRun,
+      tick: ms => { run.left = ms; const c = $('#clock'); if (c) { c.textContent = Browny.fmt(ms); c.classList.toggle('low', ms < 120000); } },
+      end: () => { toast('Hết giờ! Tự động nộp bài.'); finishTest(); } });
   }
   function renderTest() {
     hidePop(); app.classList.add('wide');
     const p = run.ps[run.cur], ans = run.answers[run.cur];
     const answered = run.answers.flat().filter(a => a !== null).length, total = run.answers.flat().length;
     app.innerHTML = `<div class="screen">
-      <div class="top"><button class="back" id="back">${ICON.back}Thoát</button><h1>Mini test</h1><span class="clock" id="clock">${fmt((run.deadline - Date.now()) / 1000)}</span></div>
+      <div class="top"><button class="back" id="back">${ICON.back}Thoát</button><h1>Mini test</h1><span class="clock" id="clock">${Browny.fmt(run.left)}</span></div>
       <div class="ptabs">${run.ps.map((x, k) => `<button data-t="${k}" class="${k === run.cur ? 'on' : ''}">Bài ${k + 1} · ${run.answers[k].filter(a => a !== null).length}/${x.questions.length}</button>`).join('')}</div>
       <div class="reader">
         <div class="passage-wrap"><div class="passage" id="passage">${passageHTML(p)}</div><button class="expand" id="expand">Mở rộng bài đọc</button></div>
@@ -484,12 +497,12 @@ h1, h2, h3 { font-family: var(--font-display); font-weight: 600; margin: 0; text
     </div>`;
     const box = $('#passage'); bindPassage(box, p);
     $('#expand').onclick = () => { box.classList.toggle('full'); $('#expand').textContent = box.classList.contains('full') ? 'Thu gọn bài đọc' : 'Mở rộng bài đọc'; };
-    $('#back').onclick = () => { const b = $('#back'); if (!b.dataset.sure) { b.dataset.sure = 1; b.lastChild.textContent = 'Bấm lần nữa để thoát'; return; } stopTimer(); renderHome(); };
+    $('#back').onclick = () => { stopTimer(); saveRun(); renderHome(); toast('Đã lưu bài, đồng hồ tạm dừng'); };
     app.querySelectorAll('.ptabs button').forEach(b => b.onclick = () => { run.cur = +b.dataset.t; renderTest(); window.scrollTo({ top: 0 }); });
     app.querySelectorAll('.qcard').forEach(card => { const i = +card.dataset.q;
       card.querySelectorAll('.opt').forEach(o => o.onclick = () => {
         ans[i] = ans[i] === +o.dataset.k ? null : +o.dataset.k;
-        card.querySelectorAll('.opt').forEach(x => x.classList.toggle('sel', +x.dataset.k === ans[i]));
+        card.querySelectorAll('.opt').forEach(x => x.classList.toggle('sel', +x.dataset.k === ans[i])); saveRun();
         const a = run.answers.flat().filter(v => v !== null).length;
         $('#submit').textContent = `Nộp bài (${a}/${total} câu)`;
         const tab = app.querySelector(`.ptabs button[data-t="${run.cur}"]`); if (tab) tab.textContent = `Bài ${run.cur + 1} · ${ans.filter(v => v !== null).length}/${p.questions.length}`;
@@ -503,11 +516,11 @@ h1, h2, h3 { font-family: var(--font-display); font-weight: 600; margin: 0; text
     };
   }
   function finishTest() {
-    stopTimer();
+    stopTimer(); dropRun();
     const items = [], typed = [];
     run.ps.forEach((p, pi) => p.questions.forEach((qq, i) => { const picked = run.answers[pi][i]; items.push({ p, qq, picked }); typed.push({ type: qq.type, ok: picked === qq.answer }); }));
     const correct = typed.filter(t => t.ok).length;
-    recordTypes(typed);
+    recordTypes(typed); addMiss(items); typed.forEach(() => BrownyRewards.studied());
     S.mini = { correct, total: items.length, at: Date.now() }; save();
     BrownyRewards.finish({ kind: 'reading', correct, total: items.length });
     renderResult({ title: 'Mini test', correct, total: items.length, items, scaled: true });
@@ -516,14 +529,14 @@ h1, h2, h3 { font-family: var(--font-display); font-weight: 600; margin: 0; text
   /* ---------- Result + review ---------- */
   function renderResult({ title, correct, total, items, scaled }) {
     hidePop(); app.classList.remove('wide');
-    const est = scaled ? convertS3(Math.round(correct / total * 50)) : null;
+    const est = scaled ? Browny.range('R', correct, total) : null;
     const byType = {};
     items.forEach(({ qq, picked }) => { const t = byType[qq.type] || (byType[qq.type] = { c: 0, n: 0 }); t.n++; if (picked === qq.answer) t.c++; });
     app.innerHTML = `<div class="screen">
       <div class="top"><button class="back" id="back">${ICON.back}Đọc hiểu</button><h1>${esc(title)}</h1></div>
       <div class="score-box">${bear(correct / total >= .7 ? 'happy' : 'idle')}<div>
         <div class="label">${est ? 'Điểm Reading ước tính' : 'Số câu đúng'}</div>
-        <div class="big">${est ? `${est[0]}${est[1] !== est[0] ? '–' + est[1] : ''}` : `${correct}/${total}`}</div>
+        <div class="big">${est ? Browny.show(est) : `${correct}/${total}`}</div>
         <div class="soft">${est ? `${correct}/${total} câu đúng · quy đổi theo bảng trong đề luyện ETS (thang 31–67)` : correct / total >= .8 ? 'Giỏi lắm! Thử bài tiếp theo nhé.' : 'Xem lại câu sai bên dưới, bấm vào để mở bằng chứng trong bài.'}</div></div></div>
       <div class="stats">${Object.entries(byType).map(([k, t]) => { const pct = Math.round(t.c / t.n * 100);
         return `<div class="bar"><span>${TYPES[k]}</span><span class="track"><span class="fill ${pct < 50 ? 'weak' : pct < 75 ? 'mid' : ''}" data-w="${pct}"></span></span><span>${t.c}/${t.n}</span></div>`; }).join('')}</div>
@@ -531,7 +544,7 @@ h1, h2, h3 { font-family: var(--font-display); font-weight: 600; margin: 0; text
       <div class="review">${items.map(({ p, qq, picked }, n) => { const ok = picked === qq.answer;
         return `<div class="rv ${ok ? 'ok' : 'no'}"><span class="q">${ok ? '✓' : '✗'}</span><div>
           <div><b>${esc(qq.text)}</b></div>
-          <div class="soft">${items.length > 10 ? esc(p.title) + ' · ' : ''}Bạn chọn ${picked === null ? '–' : L[picked]} · Đáp án ${L[qq.answer]}: ${esc(qq.options[qq.answer])}</div>
+          <div class="soft">${items.length > 10 ? esc(p.title) + ' · ' : ''}Đã chọn ${picked === null ? '–' : L[picked]} · Đáp án ${L[qq.answer]}: ${esc(qq.options[qq.answer])}</div>
           <p>${esc(qq.explain)}</p>
           <button class="evbtn" data-n="${n}" style="margin-top:6px">Xem bằng chứng trong bài · dòng ${qq.ev[0]}–${qq.ev[1]}</button></div></div>`; }).join('')}</div>
       <button class="btn" id="home">Về trang Đọc hiểu</button>
@@ -559,14 +572,17 @@ h1, h2, h3 { font-family: var(--font-display); font-weight: 600; margin: 0; text
     const e = ETS_SETS.find(x => x.id === id);
     const st = S.ets[id] || (S.ets[id] = { answers: Array(50).fill(null), flags: Array(50).fill(false) });
     const res = st.result, key = e.key;
+    // Older versions stored a wall-clock deadline; keep what was left, or drop the timer if it ran out while away.
+    if (st.deadline) { const l = st.deadline - Date.now(); if (l > 0) st.left = l; delete st.deadline; }
+    Browny.busy(!res);
     const shown = res ? res.answers : st.answers;
     app.innerHTML = `<div class="screen">
-      <div class="top"><button class="back" id="back">${ICON.back}Đọc hiểu</button><h1>${esc(e.title)}</h1>${st.deadline && !res ? `<span class="clock" id="clock"></span>` : ''}</div>
+      <div class="top"><button class="back" id="back">${ICON.back}Đọc hiểu</button><h1>${esc(e.title)}</h1>${st.left && !res ? `<span class="clock" id="clock"></span>` : ''}</div>
       ${res ? `<div class="score-box">${bear(res.correct >= 35 ? 'happy' : 'idle')}<div><div class="label">Điểm Reading quy đổi</div><div class="big">${res.range}</div>
         <div class="soft">${res.correct}/50 câu đúng · theo bảng quy đổi của ETS trong sách</div></div></div>
         <div class="row2"><button class="btn ghost" id="redo">Làm lại</button><button class="btn" id="home2">Xong</button></div>`
-      : `<div class="notice">Mở ${esc(e.note)}. Đọc bài và chọn đáp án ở phiếu dưới đây. Chọn đủ 50 câu là app tự chấm.</div>
-        ${st.deadline ? '' : '<button class="btn ghost" id="startTimer">Bấm giờ 55 phút như thi thật</button>'}`}
+      : `<div class="notice">Mở ${esc(e.note)}. Đọc bài và chọn đáp án ở phiếu dưới đây. Chọn xong thì bấm Nộp bài ở cuối phiếu.</div>
+        ${st.left ? '' : '<button class="btn ghost" id="startTimer">Bấm giờ 55 phút như thi thật</button>'}`}
       ${e.groups.map(([a, b], gi) => `<div class="part"><h3>Bài đọc ${gi + 1} <span>câu ${a}–${b}</span></h3>
         ${Array.from({ length: b - a + 1 }, (_, k) => { const i = a - 1 + k;
           return `<div class="srow" data-i="${i}"><span class="n">${i + 1}</span>${L.split('').map(x => {
@@ -584,22 +600,23 @@ h1, h2, h3 { font-family: var(--font-display); font-weight: 600; margin: 0; text
     }
     const grade = () => {
       stopTimer();
-      const correct = st.answers.filter((a, i) => a === key[i]).length, sc = convertS3(correct);
-      st.result = { answers: st.answers.slice(), correct, range: sc[0] === sc[1] ? `${sc[0]}` : `${sc[0]}–${sc[1]}`, scaled: Math.round((sc[0] + sc[1]) / 2), at: Date.now() };
-      delete st.deadline; save(); renderEts(id); window.scrollTo({ top: 0, behavior: 'smooth' });
+      const correct = st.answers.filter((a, i) => a === key[i]).length, sc = Browny.range('R', correct);
+      st.result = { answers: st.answers.slice(), correct, range: Browny.show(sc), scaled: Math.round((sc[0] + sc[1]) / 2), at: Date.now() };
+      Browny.addScore('R', correct, 50, e.title, st.result.at); BrownyRewards.studied();
+      delete st.left; save(); renderEts(id); window.scrollTo({ top: 0, behavior: 'smooth' });
       BrownyRewards.finish({ kind: 'ets', correct, total: 50 });
     };
-    if (st.deadline) {
-      const tick = () => { const left = (st.deadline - Date.now()) / 1000, c = $('#clock'); if (left <= 0) { toast('Hết 55 phút! Tự động chấm.'); grade(); return; } if (c) { c.textContent = fmt(left); c.classList.toggle('low', left < 300); } };
-      tick(); timer = setInterval(tick, 500);
-    }
-    const stt = $('#startTimer'); if (stt) stt.onclick = () => { st.deadline = Date.now() + 55 * 60000; save(); renderEts(id); };
+    if (st.left) timer = Browny.clock({ left: st.left, save: ms => { st.left = ms; save(); },
+      tick: ms => { st.left = ms; const c = $('#clock'); if (c) { c.textContent = Browny.fmt(ms); c.classList.toggle('low', ms < 300000); } },
+      end: () => { toast('Hết 55 phút! Tự động chấm.'); grade(); } });
+    const stt = $('#startTimer'); if (stt) stt.onclick = () => { st.left = 55 * 60000; save(); renderEts(id); };
     app.querySelectorAll('.srow').forEach(row => { const i = +row.dataset.i;
       row.querySelectorAll('.ch').forEach(b => b.onclick = () => {
         st.answers[i] = st.answers[i] === b.dataset.l ? null : b.dataset.l;
         row.querySelectorAll('.ch').forEach(x => x.classList.toggle('on', x.dataset.l === st.answers[i]));
         save();
-        if (st.answers.every(Boolean)) { toast('Đủ 50 câu rồi, chấm điểm nè!'); setTimeout(grade, 600); }
+        BrownyRewards.studied();
+        if (st.answers.every(Boolean)) toast('Đủ 50 câu rồi, xem lại rồi bấm Nộp bài nha!');
       });
       row.querySelector('.flag').onclick = ev => { st.flags[i] = !st.flags[i]; ev.currentTarget.classList.toggle('on', st.flags[i]); save(); };
     });
@@ -619,7 +636,10 @@ h1, h2, h3 { font-family: var(--font-display); font-weight: 600; margin: 0; text
     app.querySelectorAll('.vocab-item button').forEach(b => b.onclick = () => { S.vocab = S.vocab.filter(v => v.word !== b.dataset.w); save(); renderVocab(); });
   }
 
-  renderHome();
+  const next = () => { const p = PASSAGES.slice().sort((a, b) => ((S.done[a.id] || {}).at || 0) - ((S.done[b.id] || {}).at || 0) || a.level - b.level)[0]; startPractice(p.id); };
+  const go = location.hash === '#next'; if (location.hash) history.replaceState(null, '', location.pathname);
+  Browny.mountNav('');
+  if (go && !savedRun()) next(); else renderHome();
 })();
 </script>
 </body>
