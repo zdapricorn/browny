@@ -180,6 +180,30 @@ textarea { width: 100%; min-height: 110px; padding: 12px; border-radius: 16px; b
   .side .t { font-size: 24px; }
   .vol input { width: 80px; }
 }
+/* iPad: the height check keeps phones held sideways on the phone layout. */
+@media (min-width: 744px) and (min-height: 600px) {
+  #app { max-width: 860px; padding-left: max(24px, env(safe-area-inset-left, 0px)); padding-right: max(24px, env(safe-area-inset-right, 0px)); }
+  .list { display: grid; grid-template-columns: 1fr 1fr; gap: 14px; }
+  .bubble, .notice { font-size: 16px; }
+  .video-row { grid-template-columns: minmax(0, 480px) 1fr; gap: 20px; }
+  .video { height: auto; aspect-ratio: 16 / 9; }
+  .side .t { font-size: 38px; }
+  .side .d, .side .answered { font-size: 15px; }
+  .part { display: block; columns: 2; column-gap: 36px; }
+  .part h3 { column-span: all; margin-bottom: 6px; }
+  .row { break-inside: avoid; }
+  .ch, .flag, .mark { height: 44px; }
+}
+@media (min-width: 900px) and (orientation: landscape) and (min-height: 600px) {
+  #app:has(.player-card) { max-width: 1240px; }
+  .screen:has(> .player-card) { display: grid; grid-template-columns: minmax(0, 1.2fr) minmax(0, 1fr); gap: 16px 32px; align-items: start; }
+  .screen:has(> .player-card) > .top { grid-column: 1 / -1; }
+  .player-card { top: calc(8px + env(safe-area-inset-top, 0px)); }
+  .video-row { grid-template-columns: 1fr; gap: 10px; }
+  .side { flex-direction: row; align-items: baseline; justify-content: space-between; }
+  .side .t { font-size: 30px; }
+  .part { columns: auto; }
+}
 @media (prefers-reduced-motion: reduce) { *, *::before, *::after { animation-duration: .001ms !important; animation-iteration-count: 1 !important; transition-duration: .001ms !important; } }
 </style>
 </head>
@@ -356,7 +380,7 @@ textarea { width: 100%; min-height: 110px; padding: 12px; border-radius: 16px; b
     app.innerHTML = `<div class="screen">
       <div class="top"><a class="back" href="index.html">${ICON.back}Browny</a><h1>Luyện nghe</h1></div>
       <div class="hero">${bear(done ? 'happy' : 'idle')}<div class="bubble">${done ? `Đã làm ${done}/${CLIPS.length} bài rồi, giỏi quá! Chọn bài tiếp theo nhé.` : 'Chọn một bài, đeo tai nghe vào và làm như thi thật nhé!'}</div></div>
-      <div class="notice">Mỗi bài có 50 câu, chia Part A, B, C. Câu hỏi được đọc trong clip, 4 phương án hiện trên video. Bạn chọn đáp án ở phiếu bên dưới video. Trả lời đủ 50 câu là app tự chấm và tô màu đúng sai.</div>
+      <div class="notice">Mỗi bài có 50 câu, chia Part A, B, C. Câu hỏi được đọc trong clip, 4 phương án hiện trên video. Bạn chọn đáp án ở phiếu trả lời. Trả lời đủ 50 câu là app tự chấm và tô màu đúng sai.</div>
       <div class="label">${CLIPS.length} bài · mới nhất ở trên</div>
       <div class="list">
         ${CLIPS.map((c, i) => {

@@ -78,6 +78,7 @@ body { margin: 0; }
   padding-block: calc(16px + env(safe-area-inset-top, 0px)) 110px;
   position: relative;
 }
+.home-main, .home-side { display: flex; flex-direction: column; gap: 18px; min-width: 0; }
 .screen { animation: screenIn .35s cubic-bezier(.2,.9,.3,1.2) both; display: flex; flex-direction: column; gap: 18px; }
 @keyframes screenIn { from { opacity: 0; transform: translateY(14px) scale(.98); } }
 
@@ -304,6 +305,38 @@ body { margin: 0; }
   .q-row { grid-template-columns: 1fr; }
   .q-row .bear { display: none; }
 }
+/* iPad: the height check keeps phones held sideways on the phone layout. */
+@media (min-width: 744px) and (min-height: 600px) {
+  #app { max-width: 1120px; padding-left: max(28px, env(safe-area-inset-left, 0px)); padding-right: max(28px, env(safe-area-inset-right, 0px)); }
+  .screen:not(.home) { max-width: 720px; margin-inline: auto; }
+  .topbar .wordmark { font-size: 30px; }
+  .chip { font-size: 16px; padding: 8px 14px; }
+  .bubble { font-size: 17px; }
+  .skill { font-size: 15px; padding: 16px 6px 14px; }
+  .skill .ic { width: 54px; height: 54px; border-radius: 17px; }
+  .skill .ic svg { width: 30px; height: 30px; }
+  .path { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 26px 12px; padding-top: 28px; }
+  .stop, .stop:nth-child(even) { width: auto; flex-direction: column; align-self: start; text-align: center; gap: 12px; }
+  .stop .start-flag, .stop:nth-child(even) .start-flag { left: 0; right: 0; width: max-content; margin-inline: auto; }
+  .stop-text b { line-height: 1.3; }
+  .nav-inner, .sheet-inner { max-width: 720px; }
+  .nav button { flex-direction: row; justify-content: center; gap: 8px; min-height: 48px; font-size: 15px; }
+  .nav .badge { position: static; }
+  .q-row { grid-template-columns: 1fr 120px; gap: 14px; }
+  .q-row .bear { width: 120px; height: 132px; }
+  .q-text { font-size: 23px; padding: 24px; }
+  .q-ask { font-size: 16px; }
+  .options { grid-template-columns: 1fr 1fr; gap: 14px; }
+  .opt { font-size: 18px; min-height: 68px; }
+  .sheet p { font-size: 17px; }
+  .tip, .mist .q { font-size: 17px; }
+  .mist p { font-size: 15px; }
+}
+@media (min-width: 900px) and (orientation: landscape) and (min-height: 600px) {
+  .home { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1.1fr); column-gap: 36px; align-items: start; }
+  .home > .topbar, .home > .note { grid-column: 1 / -1; }
+  .home-main { position: sticky; top: calc(16px + env(safe-area-inset-top, 0px)); }
+}
 @media (prefers-reduced-motion: reduce) {
   *, *::before, *::after { animation-duration: .001ms !important; animation-iteration-count: 1 !important; transition-duration: .001ms !important; }
 }
@@ -461,7 +494,7 @@ body { margin: 0; }
     const RW = BrownyRewards.summary(), GREET = BrownyRewards.greeting();
     tab = 'home'; showNav(true);
     const pct = v => ((v - 310) / (677 - 310)) * 100;
-    app.innerHTML = `<div class="screen">
+    app.innerHTML = `<div class="screen home">
       <header class="topbar">
         <div class="wordmark">${bear('idle').replace('class="bear"', 'class="bear" style="width:34px;height:36px"')}Browny</div>
         <div class="chips">
@@ -470,6 +503,7 @@ body { margin: 0; }
         </div>
       </header>
 
+      <div class="home-main">
       <section class="hero">
         <button class="bear-btn" id="heroBear" aria-label="Chạm vào Browny">${bear('wave', 'bigBear')}</button>
         <div class="bubble" id="bubble">${esc(GREET.text)}</div>
@@ -493,6 +527,8 @@ body { margin: 0; }
           <span class="ic" style="background:${s.bg}">${s.svg}</span>${s.name}</button>`).join('')}
       </div>
 
+      </div>
+      <div class="home-side">
       <div class="section-head"><h2>Lộ trình của bạn</h2><span class="label">Trạm ${Math.min(S.stopDone + 1, STOPS.length)}/${STOPS.length}</span></div>
       <div class="path" id="path">
         ${STOPS.map((st, i) => {
@@ -507,6 +543,7 @@ body { margin: 0; }
       </div>
       <div class="section-head"><h2>Thành tựu</h2><span class="label">${RW.badges}/${RW.badgeTotal} · đúng ${RW.totals.correct} câu</span></div>
       ${BrownyRewards.badgesHTML()}
+      </div>
       <p class="note">Câu hỏi do AI soạn theo format TOEFL ITP, đang chờ giáo viên duyệt. Đây không phải đề thi thật của ETS. Điểm dự đoán chỉ mang tính minh hoạ.</p>
     </div>`;
 

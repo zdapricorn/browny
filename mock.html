@@ -60,7 +60,8 @@ h1,h2,h3{font-family:var(--font-display);font-weight:600;margin:0;text-wrap:bala
 .split{display:grid;gap:14px;align-items:start}
 .pass{background:#fff;border:2px solid var(--line);border-radius:16px;padding:8px;overflow:auto;max-height:52vh;overscroll-behavior:contain}
 .pass img{display:block;width:100%;max-width:none;height:auto}.pass.zoom img{width:175%}.pass img.t{width:auto;max-width:100%;margin-bottom:6px}
-@media(min-width:900px){.split{grid-template-columns:minmax(0,1.1fr) minmax(0,1fr)}.split .left{position:sticky;top:76px}.pass{max-height:calc(100vh - 150px)}}
+.tests,.work,.main,.aside,.lsplit,.lvid{display:flex;flex-direction:column;gap:16px;min-width:0}
+@media(min-width: 900px) and (orientation: landscape){.split{grid-template-columns:minmax(0,1.1fr) minmax(0,1fr)}.split .left{position:sticky;top:calc(76px + env(safe-area-inset-top,0px))}.pass{max-height:calc(100dvh - 170px)}}
 .left{display:flex;flex-direction:column;gap:8px;min-width:0}.qs{display:flex;flex-direction:column;gap:12px;min-width:0}
 .q{background:var(--surface);border:2px solid var(--line);border-radius:18px;padding:14px;display:flex;flex-direction:column;gap:10px;scroll-margin-top:90px}
 .q.ok{border-color:var(--mint)}.q.no{border-color:var(--coral)}
@@ -77,6 +78,26 @@ h1,h2,h3{font-family:var(--font-display);font-weight:600;margin:0;text-wrap:bala
 .row .opt{justify-content:center;padding:4px}.row.no .n{color:var(--coral-ink)}.row.ok .n{color:var(--mint-ink)}
 .map{display:grid;grid-template-columns:repeat(auto-fill,minmax(40px,1fr));gap:6px}.map button{height:40px;border-radius:10px;border:2px solid var(--line);font-weight:800;font-size:13px;color:var(--fg-soft);font-variant-numeric:tabular-nums}
 .map .f{background:var(--surface-2);color:var(--fg)}.map .ok{background:var(--mint-soft);border-color:var(--mint);color:var(--mint-ink)}.map .no{background:var(--coral-soft);border-color:var(--coral);color:var(--coral-ink)}
+/* iPad: the height check keeps phones held sideways on the phone layout. */
+@media(min-width:744px) and (min-height:600px){
+  #app{max-width:820px;padding-left:max(24px,env(safe-area-inset-left,0px));padding-right:max(24px,env(safe-area-inset-right,0px))}
+  #app.wide{max-width:1240px}
+  .tests{display:grid;grid-template-columns:1fr 1fr}
+  .q{padding:18px}.q .t{font-size:18px}.opt{font-size:16.5px;min-height:50px}
+  #sheet{display:block;columns:2;column-gap:36px}#sheet .row{break-inside:avoid;padding:4px 0}
+}
+@media(min-width:744px) and (orientation: portrait) and (min-height:600px){
+  .split .left{position:sticky;top:calc(58px + env(safe-area-inset-top,0px));z-index:5;background:var(--bg);padding-top:8px}
+  .pass{max-height:42vh}
+  .split .q{scroll-margin-top:calc(42vh + 130px + env(safe-area-inset-top,0px))}
+}
+@media(min-width: 900px) and (orientation: landscape) and (min-height:600px){
+  .work.S{display:grid;grid-template-columns:minmax(0,1fr) 300px;gap:28px;align-items:start}
+  .work.S .aside{position:sticky;top:calc(76px + env(safe-area-inset-top,0px))}
+  .lsplit{display:grid;grid-template-columns:minmax(0,1.2fr) minmax(0,1fr);gap:28px;align-items:start}
+  .lvid{position:sticky;top:calc(76px + env(safe-area-inset-top,0px))}
+  #sheet{columns:auto}
+}
 </style>
 </head>
 <body>
@@ -142,8 +163,8 @@ h1,h2,h3{font-family:var(--font-display);font-weight:600;margin:0;text-wrap:bala
     reset();
     const hasL = Object.keys(S.links).length;
     app.innerHTML = `<div class="top"><a class="back" href="index.html">${BACK}Browny</a><h1>Thi thử</h1></div>
-      ${tests.length ? `${tests.map(t => { const s = st(t.id), tot = totals(t), n = ORDER.filter(k => s.done[k]).length, a = Object.keys(s.ans).length;
-        return `<button class="test" data-t="${t.id}"><b>${esc(t.name)}</b>${tot ? `<strong>${range(tot)}</strong>` : '<span></span>'}<span class="soft">${tot ? 'Đã thi xong cả 3 phần' : n ? `Đã xong ${n}/3 phần` : a ? `Đang làm dở, đã chọn ${a} câu` : '140 câu · khoảng 115 phút'}</span></button>`; }).join('')}
+      ${tests.length ? `<div class="tests">${tests.map(t => { const s = st(t.id), tot = totals(t), n = ORDER.filter(k => s.done[k]).length, a = Object.keys(s.ans).length;
+        return `<button class="test" data-t="${t.id}"><b>${esc(t.name)}</b>${tot ? `<strong>${range(tot)}</strong>` : '<span></span>'}<span class="soft">${tot ? 'Đã thi xong cả 3 phần' : n ? `Đã xong ${n}/3 phần` : a ? `Đang làm dở, đã chọn ${a} câu` : '140 câu · khoảng 115 phút'}</span></button>`; }).join('')}</div>
         <div class="panel"><p class="soft">${hasL ? 'Đề và danh sách bài nghe đã lưu trên máy này.' : 'Chưa có danh sách bài nghe. Chọn file browny-nghe.json để xem video nghe ngay trong app.'}</p>${picker(hasL ? 'Nạp lại hoặc thêm file đề' : 'Thêm file bài nghe', true)}</div>`
       : `<div class="panel"><h2>Nạp bộ đề vào máy</h2>
         <ol class="steps"><li>Lần đầu mở, app tự nạp bộ đề vào máy. Đợi khoảng 10 giây là xong.</li><li>Chỉ cần làm một lần: lần sau mở không cần mạng vẫn thi được Structure và Reading.</li><li>Muốn thay bằng file đề khác, bấm nút dưới đây.</li></ol>
@@ -182,7 +203,7 @@ h1,h2,h3{font-family:var(--font-display);font-weight:600;margin:0;text-wrap:bala
     return out + esc(text.slice(p));
   }
   function section(t, k, part = 0) {
-    reset(k === 'R'); window.scrollTo(0, 0);
+    reset(true); window.scrollTo(0, 0);
     const s = st(t.id), sec = SECS[k], done = !!s.done[k];
     if (k === 'L' && !done && window.BrownySound && BrownySound.settings().music) BrownySound.music(false);
     if (!done && sec.min && (!s.end || s.end.k !== k)) s.end = { k, at: Date.now() + sec.min * 60000 };
@@ -203,11 +224,11 @@ h1,h2,h3{font-family:var(--font-display);font-weight:600;margin:0;text-wrap:bala
     if (k === 'L') {
       parts = S.links[t.id] || [];
       const v = parts[part];
-      body = `${v ? `<div class="tabs">${parts.map((_, i) => `<button data-part="${i}" class="${i === part ? 'on' : ''}">Video ${i + 1}</button>`).join('')}</div>
+      body = `<div class="lsplit"><div class="lvid">${v ? `<div class="tabs">${parts.map((_, i) => `<button data-part="${i}" class="${i === part ? 'on' : ''}">Video ${i + 1}</button>`).join('')}</div>
         <div class="video"><iframe src="https://drive.google.com/file/d/${v}/preview" allow="autoplay; fullscreen" allowfullscreen title="Video nghe ${part + 1}"></iframe></div>
         <p class="soft">Xem lần lượt từng video. Phần này cần mạng. <a href="https://drive.google.com/file/d/${v}/view" target="_blank" rel="noopener" style="color:var(--brown)">Mở trong Google Drive</a> nếu video không chạy.</p>`
-        : '<div class="err">Chưa có bài nghe cho đề này. Về trang Thi thử và thêm file browny-nghe.json, hoặc mở video trong Google Drive rồi chọn đáp án ở dưới.</div>'}
-        <div class="panel" id="sheet">${nums(1, 50).map(row).join('')}</div>`;
+        : '<div class="err">Chưa có bài nghe cho đề này. Về trang Thi thử và thêm file browny-nghe.json, hoặc mở video trong Google Drive rồi chọn đáp án trong phiếu.</div>'}</div>
+        <div class="panel" id="sheet">${nums(1, 50).map(row).join('')}</div></div>`;
     } else if (k === 'S') {
       body = `<h2>Structure</h2>${nums(51, 65).map(card).join('')}<h2>Written Expression</h2><p class="soft">Chọn phần gạch chân cần sửa.</p>${nums(66, 90).map(card).join('')}`;
     } else {
@@ -220,8 +241,8 @@ h1,h2,h3{font-family:var(--font-display);font-weight:600;margin:0;text-wrap:bala
     }
     const partOf = n => k === 'R' ? parts.findIndex(p => n >= p.from && n <= p.to) : part;
     app.innerHTML = `<div class="top run"><button class="back" id="b">${BACK}${done ? 'Kết quả' : 'Thoát'}</button><h1>${esc(t.name)} · ${sec.name}</h1>${!done && sec.min ? '<span class="clock" id="clock" role="timer"></span>' : ''}</div>
-      ${body}<div class="panel"><b>${done ? `${right(t, k)}/${sec.to - sec.from + 1} câu đúng` : 'Các câu đã chọn'}</b><div class="map">${nums(sec.from, sec.to).map(n => `<button data-go="${n}" class="${done ? state(n) : s.ans[n] ? 'f' : ''}">${n}</button>`).join('')}</div></div>
-      ${done ? '' : '<button class="btn" id="submit">Nộp phần này</button>'}`;
+      <div class="work ${k}"><div class="main">${body}</div><div class="aside"><div class="panel"><b>${done ? `${right(t, k)}/${sec.to - sec.from + 1} câu đúng` : 'Các câu đã chọn'}</b><div class="map">${nums(sec.from, sec.to).map(n => `<button data-go="${n}" class="${done ? state(n) : s.ans[n] ? 'f' : ''}">${n}</button>`).join('')}</div></div>
+      ${done ? '' : '<button class="btn" id="submit">Nộp phần này</button>'}</div></div>`;
     $('#b').onclick = () => detail(t.id);
     $$('[data-part]').forEach(b => b.onclick = () => { if (k === 'L') { part = +b.dataset.part; $('iframe').src = `https://drive.google.com/file/d/${parts[part]}/preview`; $('.video + p a').href = `https://drive.google.com/file/d/${parts[part]}/view`; $$('.tabs button').forEach((x, i) => x.classList.toggle('on', i === part)); } else section(t, k, +b.dataset.part); });
     const z = $('#zoom'); if (z) z.onclick = () => { z.textContent = $('#pass').classList.toggle('zoom') ? 'Thu nhỏ lại' : 'Phóng to chữ'; };

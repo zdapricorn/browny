@@ -67,8 +67,8 @@ h1, h2, h3 { font-family: var(--font-display); font-weight: 600; margin: 0; text
 @keyframes tilt { to { transform: rotate(-6deg); } }
 
 .top { display: flex; align-items: center; gap: 10px; }
-.back { display: inline-flex; align-items: center; gap: 4px; padding: 8px 10px; border-radius: 12px; font-weight: 800; color: var(--fg-soft); text-decoration: none; }
-.back:hover { background: var(--surface-2); }
+.top .back { display: inline-flex; align-items: center; gap: 4px; padding: 8px 10px; border-radius: 12px; font-weight: 800; color: var(--fg-soft); text-decoration: none; }
+.top .back:hover { background: var(--surface-2); }
 .top h1 { font-size: 22px; color: var(--brown); flex: 1; min-width: 0; }
 .count { font-weight: 800; color: var(--fg-soft); font-size: 14px; font-variant-numeric: tabular-nums; }
 .label { font-size: 12px; font-weight: 800; letter-spacing: .8px; text-transform: uppercase; color: var(--fg-soft); }
@@ -105,6 +105,7 @@ h1, h2, h3 { font-family: var(--font-display); font-weight: 600; margin: 0; text
 /* Flashcard */
 .progress { height: 12px; border-radius: 999px; background: var(--surface-2); overflow: hidden; }
 .progress i { display: block; height: 100%; background: var(--mint); border-radius: 999px; transition: width .4s cubic-bezier(.3,1.5,.5,1); }
+.study, .acts { display: flex; flex-direction: column; gap: 16px; }
 .stage { perspective: 1200px; }
 .fc { position: relative; height: 340px; transform-style: preserve-3d; transition: transform .55s cubic-bezier(.3,1.3,.5,1); cursor: pointer; }
 .fc.flip { transform: rotateY(180deg); }
@@ -126,7 +127,7 @@ h1, h2, h3 { font-family: var(--font-display); font-weight: 600; margin: 0; text
 .syn { display: inline-flex; gap: 6px; align-items: center; align-self: flex-start; padding: 4px 10px; border-radius: 999px; background: var(--mint-soft); font-weight: 800; font-size: 14px; }
 .syn span { color: var(--fg-soft); font-weight: 700; }
 .ex { margin-top: auto; padding: 12px; border-radius: 14px; background: var(--surface-2); font-family: var(--font-word); font-size: 16px; line-height: 1.5; }
-.ex mark { background: var(--honey-soft); color: inherit; border-radius: 4px; padding: 0 2px; }
+.ex mark, .qex mark { background: var(--honey-soft); color: inherit; border-radius: 4px; padding: 0 2px; }
 .rate { display: grid; grid-template-columns: repeat(3, 1fr); gap: 8px; }
 .rate button { display: flex; flex-direction: column; align-items: center; gap: 2px; padding: 12px 6px; border-radius: 16px; font-weight: 800; font-size: 14.5px; border: 2px solid transparent; box-shadow: 0 4px 0 rgba(0,0,0,.12); }
 .rate button small { font-weight: 700; font-size: 11.5px; opacity: .8; }
@@ -171,6 +172,37 @@ h1, h2, h3 { font-family: var(--font-display); font-weight: 600; margin: 0; text
 .confetti { position: fixed; z-index: 39; width: 8px; height: 8px; border-radius: 3px; pointer-events: none; animation: burst .9s cubic-bezier(.2,.7,.4,1) forwards; }
 @keyframes burst { to { transform: translate(var(--dx), var(--dy)) rotate(var(--rot)); opacity: 0; } }
 @media (max-width: 380px) { .fc { height: 320px; } .word { font-size: 34px; } }
+/* iPad: the height check keeps phones held sideways on the phone layout. */
+@media (min-width: 744px) and (min-height: 600px) {
+  #app { max-width: 1000px; padding-left: max(24px, env(safe-area-inset-left, 0px)); padding-right: max(24px, env(safe-area-inset-right, 0px)); }
+  .screen:not(.home) { max-width: 680px; margin-inline: auto; }
+  .decks { display: grid; grid-template-columns: 1fr 1fr; gap: 14px; }
+  .today .nums { gap: 28px; }
+  .today .nums b { font-size: 38px; }
+  .btn.small { min-height: 46px; }
+  .fc { height: min(560px, 52vh); }
+  .face { padding: 32px; gap: 14px; }
+  .word { font-size: 60px; }
+  .back .w2 { font-size: 32px; }
+  .vi { font-size: 28px; }
+  .syn { font-size: 17px; }
+  .ex { font-size: 20px; padding: 18px; }
+  .speak { width: 48px; height: 48px; }
+  .rate button { min-height: 72px; justify-content: center; font-size: 17px; }
+  .rate button small { font-size: 13px; }
+  .qtext { font-size: 20px; }
+  .qtext .qw { font-size: 26px; }
+  .qex { font-size: 18px; }
+  .qcard .opts { grid-template-columns: 1fr 1fr; gap: 12px; }
+  .opt { min-height: 60px; font-size: 17px; }
+}
+@media (min-width: 900px) and (orientation: landscape) and (min-height: 600px) {
+  .screen.studying { max-width: none; }
+  .study { display: grid; grid-template-columns: minmax(0, 1fr) 230px; gap: 28px; align-items: center; }
+  .fc { height: min(540px, calc(100dvh - 190px)); }
+  .rate { grid-template-columns: 1fr; gap: 16px; }
+  .rate button { min-height: 92px; }
+}
 @media (prefers-reduced-motion: reduce) { *, *::before, *::after { animation-duration: .001ms !important; animation-iteration-count: 1 !important; transition-duration: .001ms !important; } }
 </style>
 </head>
@@ -257,7 +289,7 @@ h1, h2, h3 { font-family: var(--font-display); font-weight: 600; margin: 0; text
   function renderHome() {
     const due = dueCards().length, newLeft = Math.max(0, Math.min(NEW_PER_DAY - S.newToday, newCards().length));
     const totalMastered = allCards().filter(mastered).length;
-    app.innerHTML = `<div class="screen">
+    app.innerHTML = `<div class="screen home">
       <div class="top"><a class="back" href="index.html">${ICON.back}Browny</a><h1>Từ vựng</h1></div>
       <div class="today">${bear(due + newLeft ? 'idle' : 'happy')}<div class="info">
         <div class="label">Hôm nay</div>
@@ -291,10 +323,10 @@ h1, h2, h3 { font-family: var(--font-display); font-weight: 600; margin: 0; text
     const c = run.queue[0];
     if (!c) return renderStudyEnd();
     const d = deckOf(c.deck), pct = run.done / run.total * 100;
-    app.innerHTML = `<div class="screen">
+    app.innerHTML = `<div class="screen studying">
       <div class="top"><button class="back" id="back">${ICON.back}Xong</button><h1>${esc(run.title)}</h1><span class="count">${run.done}/${run.total}</span></div>
       <div class="progress"><i style="width:${pct}%"></i></div>
-      <div class="stage"><div class="fc in" id="fc" style="--deck:${d.color}">
+      <div class="study"><div class="stage"><div class="fc in" id="fc" style="--deck:${d.color}">
         <div class="face front"><button class="speak" id="spk" aria-label="Nghe phát âm">${ICON.speak}</button>
           <div class="word">${esc(c.word)}</div>${c.pos ? `<div class="pos">${esc(c.pos)}</div>` : ''}
           ${!st(c) ? '<div class="label" style="color:var(--mint)">Từ mới</div>' : ''}
@@ -305,12 +337,12 @@ h1, h2, h3 { font-family: var(--font-display); font-weight: 600; margin: 0; text
           ${c.syn ? `<div class="syn"><span>≈</span>${esc(c.syn)}</div>` : ''}
           ${c.ex ? `<div class="ex">${highlightWord(c.ex, c.word.split(' ')[0])}</div>` : c.from ? `<div class="ex">Lưu từ bài đọc "${esc(c.from)}"</div>` : ''}
         </div></div></div>
-      <div class="rate" id="rate" hidden>
+      <div class="acts"><div class="rate" id="rate" hidden>
         <button class="r0" data-r="0">Chưa nhớ<small>học lại ngay</small></button>
         <button class="r1" data-r="1">Hơi nhớ<small>ngày mai</small></button>
         <button class="r2" data-r="2">Nhớ rồi<small>${INTERVAL[Math.min((st(c)?.box || 0) + 1, 5)]} ngày nữa</small></button>
       </div>
-      <button class="btn ghost" id="flipBtn">Lật thẻ</button>
+      <button class="btn ghost" id="flipBtn">Lật thẻ</button></div></div>
     </div>`;
     const fc = $('#fc');
     const flip = () => { window.BrownySound && BrownySound.play('flip'); fc.classList.toggle('flip'); if (fc.classList.contains('flip')) { $('#rate').hidden = false; $('#flipBtn').hidden = true; } };

@@ -110,13 +110,14 @@ h1, h2, h3 { font-family: var(--font-display); font-weight: 600; margin: 0; text
 
 /* Reader */
 .reader { display: grid; gap: 14px; }
-@media (min-width: 900px) { .reader { grid-template-columns: minmax(0, 1.15fr) minmax(0, 1fr); align-items: start; } .reader .passage-wrap { position: sticky; top: calc(12px + env(safe-area-inset-top, 0px)); } }
+@media (min-width: 900px) and (orientation: landscape) { .reader { grid-template-columns: minmax(0, 1.15fr) minmax(0, 1fr); align-items: start; } .reader .passage-wrap { position: sticky; top: calc(12px + env(safe-area-inset-top, 0px)); } }
 .passage-wrap { display: flex; flex-direction: column; gap: 8px; min-width: 0; }
 .ptabs { display: flex; gap: 6px; flex-wrap: wrap; }
 .ptabs button { padding: 6px 12px; border-radius: 999px; background: var(--surface-2); font-weight: 800; font-size: 13px; color: var(--fg-soft); }
 .ptabs button.on { background: var(--brown); color: #FFF8F2; }
 .passage { background: var(--surface); border: 2px solid var(--line); border-radius: 18px; padding: 14px 14px 14px 6px; max-height: 46vh; overflow: auto; overscroll-behavior: contain; font-family: var(--font-passage); font-size: 16px; line-height: 1.65; }
-@media (min-width: 900px) { .passage { max-height: calc(100vh - 160px); } }
+@media (min-width: 900px) and (orientation: landscape) { .passage { max-height: calc(100dvh - 160px); } }
+.passage-wrap:has(.passage.full) { position: static !important; }
 .passage h3 { font-family: var(--font-passage); font-weight: 600; font-size: 17px; padding-left: 44px; margin-bottom: 6px; }
 .ln { display: grid; grid-template-columns: 38px 1fr; gap: 6px; border-radius: 6px; transition: background .3s; }
 .ln .no { text-align: right; font-family: var(--font-body); font-size: 11px; font-weight: 700; color: var(--line); padding-top: 4px; font-variant-numeric: tabular-nums; user-select: none; }
@@ -217,6 +218,32 @@ h1, h2, h3 { font-family: var(--font-display); font-weight: 600; margin: 0; text
 .toast.show { opacity: 1; transform: translate(-50%, 0); }
 .confetti { position: fixed; z-index: 39; width: 8px; height: 8px; border-radius: 3px; pointer-events: none; animation: burst .9s cubic-bezier(.2,.7,.4,1) forwards; }
 @keyframes burst { to { transform: translate(var(--dx), var(--dy)) rotate(var(--rot)); opacity: 0; } }
+/* iPad: the height check keeps phones held sideways on the phone layout. */
+@media (min-width: 744px) and (min-height: 600px) {
+  #app { max-width: 860px; padding-left: max(24px, env(safe-area-inset-left, 0px)); padding-right: max(24px, env(safe-area-inset-right, 0px)); }
+  #app.wide { max-width: 1240px; }
+  .list { display: grid; grid-template-columns: 1fr 1fr; gap: 14px; }
+  .bubble, .notice { font-size: 16px; }
+  .passage { font-size: 16.5px; }
+  .passage h3 { padding-left: 34px; }
+  .ln { grid-template-columns: 26px 1fr; gap: 8px; }
+  .ln.para .tx { text-indent: 1em; }
+  .qtext { font-size: 18px; }
+  .opt { font-size: 16.5px; min-height: 50px; align-items: center; }
+  .feedback { font-size: 16px; }
+  .part { display: block; columns: 2; column-gap: 36px; }
+  .part h3 { column-span: all; margin-bottom: 6px; }
+  .srow { break-inside: avoid; }
+  .ch, .flag { height: 44px; }
+}
+/* Side by side: scale the passage with the screen so each numbered source line stays on one row. */
+@media (min-width: 900px) and (orientation: landscape) and (min-height: 600px) {
+  .reader { grid-template-columns: minmax(0, 1.4fr) minmax(0, 1fr); }
+  .passage { font-size: clamp(13.5px, 1.29vw, 16.2px); padding-right: 8px; }
+}
+@media (min-width: 744px) and (min-height: 600px) and (orientation: portrait) {
+  .passage-wrap { position: sticky; top: 0; z-index: 5; background: var(--bg); padding-block: calc(8px + env(safe-area-inset-top, 0px)) 4px; }
+}
 @media (prefers-reduced-motion: reduce) { *, *::before, *::after { animation-duration: .001ms !important; animation-iteration-count: 1 !important; transition-duration: .001ms !important; } }
 </style>
 </head>
@@ -311,7 +338,7 @@ h1, h2, h3 { font-family: var(--font-display); font-weight: 600; margin: 0; text
     if (ev) {
       const first = box.querySelector(`.ln[data-n="${ev[0]}"]`);
       if (first) box.scrollTo({ top: first.offsetTop - box.clientHeight / 3, behavior: 'smooth' });
-      if (window.innerWidth < 900) box.scrollIntoView({ behavior: 'smooth', block: 'start' });
+      if (window.innerWidth < 744) box.scrollIntoView({ behavior: 'smooth', block: 'start' });
     }
   }
   function showWord(w, p) {
@@ -345,8 +372,8 @@ h1, h2, h3 { font-family: var(--font-display); font-weight: 600; margin: 0; text
       <div class="list">${PASSAGES.map((p, i) => { const d = S.done[p.id];
         return `<button class="card ${d ? 'done' : ''}" data-p="${p.id}"><span class="ic">${i + 1}</span>
           <span><b>${esc(p.title)}</b><small>${p.topic} · ${p.questions.length} câu · ${'●'.repeat(p.level)}${'○'.repeat(3 - p.level)}</small></span>
-          <span class="tail">${d ? `<strong>${d.correct}/${d.total}</strong>lần gần nhất` : ''}</span></button>`; }).join('')}</div>
-      <button class="card" id="mini"><span class="ic">${ICON.clock}</span><span><b>Mini test ${PASSAGES.length} bài</b><small>${PASSAGES.length * 10} câu · ${PASSAGES.reduce((s, p) => s + p.minutes, 0)} phút · chấm cuối bài như thi thật</small></span><span class="tail">${S.mini ? `<strong>${S.mini.correct}/${S.mini.total}</strong>` : ''}</span></button>
+          <span class="tail">${d ? `<strong>${d.correct}/${d.total}</strong>lần gần nhất` : ''}</span></button>`; }).join('')}
+      <button class="card" id="mini"><span class="ic">${ICON.clock}</span><span><b>Mini test ${PASSAGES.length} bài</b><small>${PASSAGES.length * 10} câu · ${PASSAGES.reduce((s, p) => s + p.minutes, 0)} phút · chấm cuối bài như thi thật</small></span><span class="tail">${S.mini ? `<strong>${S.mini.correct}/${S.mini.total}</strong>` : ''}</span></button></div>
       <div class="section-title"><h2>Đề ETS trong sách</h2><span class="label">Phiếu trả lời</span></div>
       <div class="notice">Đọc bài trong sách hoặc file PDF "TOEFL ITP Practice Test Level 1 Vol. 3", chọn đáp án ở phiếu, app chấm và quy đổi điểm theo bảng của ETS.</div>
       <div class="list">${ETS_SETS.map(e => { const r = S.ets[e.id]?.result;
