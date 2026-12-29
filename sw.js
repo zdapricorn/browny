@@ -6,7 +6,7 @@
  * - Font Google được lưu lại khi tải lần đầu. Clip YouTube không lưu được nên phần Luyện nghe vẫn cần mạng.
  * Đổi VERSION mỗi khi đổi danh sách file để xoá bộ đệm cũ.
  */
-const VERSION = 'browny-v7';
+const VERSION = 'browny-v8';
 const CORE = [
   './', 'index.html', 'core.js', 'exam-notes.js', 'questions.js', 'rewards.js', 'sound.js',
   'listening.html', 'reading.html', 'reading-data.js', 'vocab.html', 'vocab-data.js', 'mock.html', 'exam-import.js', 'browny-nghe.json',
